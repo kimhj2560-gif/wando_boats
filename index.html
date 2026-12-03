@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F2F4F6">
+<title>완도 낚시배 출항 현황</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<style>
+:root {
+  --t-bg: #F2F4F6; --t-card: #FFFFFF; --t-ink: #191F28; --t-ink2: #4E5968; --t-ink3: #8B95A1; --t-line: #E5E8EB;
+  --t-blue: #3182F6; --t-blue-soft: #E8F3FF; --t-blue-ink: #1B64DA; --t-gray-soft: #F2F4F6; --t-orange: #F59E0B; --t-orange-soft: #FFF4E0;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --t-bg: #101013; --t-card: #1E1E24; --t-ink: #F2F4F6; --t-ink2: #C3C8CF; --t-ink3: #8B95A1; --t-line: #2C2C35;
+          --t-blue: #4D96FF; --t-blue-soft: rgba(77,150,255,.16); --t-blue-ink: #7DB2FF; --t-gray-soft: #2A2A32; --t-orange-soft: rgba(245,158,11,.16); }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--t-bg); }
+body { font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  color: var(--t-ink); letter-spacing: -0.02em; -webkit-font-smoothing: antialiased; }
+.wd { max-width: 880px; margin: 0 auto; padding: 24px 16px calc(40px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; }
+.wd-top { padding: 4px 6px 8px; }
+.wd-eyebrow { font-size: 14px; font-weight: 600; color: var(--t-blue); margin: 0; }
+.wd-title { font-size: 26px; line-height: 1.35; font-weight: 700; margin: 6px 0 0; }
+.wd-sub { font-size: 13px; color: var(--t-ink3); margin: 8px 0 0; }
+.wd-reload { font: inherit; font-size: 13px; font-weight: 600; border: 0; background: none; color: var(--t-blue); cursor: pointer; padding: 0; margin-left: 4px; }
+
+.wd-chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 4px; scrollbar-width: none; }
+.wd-chips::-webkit-scrollbar { display: none; }
+.wd-chip { flex: 0 0 auto; min-width: 74px; font: inherit; border: 0; cursor: pointer; text-align: center;
+  background: var(--t-card); color: var(--t-ink2); border-radius: 16px; padding: 10px 12px; transition: background .15s, color .15s, transform .1s; }
+.wd-chip:active { transform: scale(.97); }
+.wd-chip .d { display: block; font-size: 14px; font-weight: 600; }
+.wd-chip .p { display: block; font-size: 12px; color: var(--t-ink3); margin-top: 2px; font-variant-numeric: tabular-nums; }
+.wd-chip[aria-pressed="true"] { background: var(--t-blue); color: #fff; }
+.wd-chip[aria-pressed="true"] .p { color: rgba(255,255,255,.8); }
+
+.wd-card { background: var(--t-card); border-radius: 24px; padding: 24px 22px; }
+.wd-h { font-size: 19px; font-weight: 700; margin: 0; }
+.wd-cap { font-size: 14px; color: var(--t-ink3); margin: 6px 0 18px; line-height: 1.5; }
+
+.wd-hero-day { font-size: 15px; font-weight: 600; color: var(--t-ink2); }
+.wd-hero-big { font-size: 34px; font-weight: 800; line-height: 1.2; margin: 6px 0 20px; font-variant-numeric: tabular-nums; }
+.wd-hero-big .u { font-size: 24px; font-weight: 700; margin-left: 2px; }
+.wd-hero-big .v { color: var(--t-blue); }
+.wd-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wd-stat { background: var(--t-gray-soft); border-radius: 16px; padding: 14px 16px; }
+.wd-stat .l { font-size: 13px; color: var(--t-ink3); }
+.wd-stat .n { font-size: 22px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.wd-stat .n .u { font-size: 15px; font-weight: 600; color: var(--t-ink2); margin-left: 2px; }
+.wd-peak { margin: 16px 0 0; font-size: 14px; color: var(--t-ink2); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.wd-peak::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--t-blue); flex: none; }
+.wd-peak b { color: var(--t-ink); font-weight: 700; }
+
+.wd-chart { position: relative; min-height: 80px; }
+.wd-chart svg { display: block; width: 100%; overflow: visible; }
+.wd-chart text { font-family: inherit; font-size: 14px; fill: var(--t-ink2); }
+.wd-chart .wd-val { fill: var(--t-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.wd-chart .wd-track { fill: var(--t-gray-soft); }
+.wd-chart .wd-bar { fill: var(--t-blue); }
+.wd-empty { color: var(--t-ink3); font-size: 15px; margin: 0; }
+
+.wd-tablewrap { overflow-x: auto; margin: 0 -8px; }
+.wd-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.wd-table th { text-align: left; font-size: 12px; font-weight: 500; color: var(--t-ink3); padding: 0 8px 8px; white-space: nowrap; }
+.wd-table td { padding: 14px 8px; vertical-align: middle; white-space: nowrap; border-top: 1px solid var(--t-line); }
+.wd-table tr.grp td { border-top: 0; padding: 22px 8px 6px; font-size: 14px; font-weight: 700; color: var(--t-ink2); }
+.wd-table tr.grp:first-child td { padding-top: 4px; }
+.wd-table tr.grp + tr td { border-top: 0; }
+.wd-name { font-size: 16px; font-weight: 600; color: var(--t-ink); }
+.wd-spec { font-size: 13px; color: var(--t-ink3); margin-top: 2px; }
+.wd-table tr.off .wd-name { color: var(--t-ink2); font-weight: 500; }
+.wd-badge { display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 9px; border-radius: 8px; }
+.wd-badge.yes { background: var(--t-blue-soft); color: var(--t-blue-ink); }
+.wd-badge.no { background: var(--t-gray-soft); color: var(--t-ink3); }
+.wd-badge.rest { background: var(--t-orange-soft); color: var(--t-orange); }
+.wd-badge.unk { background: transparent; color: var(--t-ink3); box-shadow: inset 0 0 0 1px var(--t-line); }
+.wd-seat { min-width: 108px; }
+.wd-seat .t { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.wd-seat .t .c { color: var(--t-ink3); font-weight: 500; }
+.wd-seat .full { font-size: 12px; font-weight: 700; color: var(--t-blue); margin-left: 6px; }
+.wd-seat .bar { height: 6px; border-radius: 3px; background: var(--t-gray-soft); margin-top: 6px; overflow: hidden; }
+.wd-seat .bar i { display: block; height: 100%; border-radius: 3px; background: var(--t-blue); }
+.wd-table tr.off .wd-seat .t { color: var(--t-ink3); font-weight: 500; }
+.wd-btn { display: inline-flex; align-items: center; gap: 4px; font: inherit; font-size: 13px; font-weight: 600; text-decoration: none;
+  padding: 7px 11px; border-radius: 10px; background: var(--t-gray-soft); color: var(--t-ink2); font-variant-numeric: tabular-nums; }
+.wd-btn:hover { background: var(--t-line); }
+.wd-btn.blue { background: var(--t-blue-soft); color: var(--t-blue-ink); }
+.wd-dash { color: var(--t-ink3); }
+.wd-more { width: 100%; font: inherit; font-size: 15px; font-weight: 600; border: 0; cursor: pointer; margin-top: 12px;
+  padding: 14px; border-radius: 14px; background: var(--t-gray-soft); color: var(--t-ink2); }
+.wd-more:hover { background: var(--t-line); }
+.wd-err { color: #F04452; }
+
+.wd-notes { padding: 4px 8px; }
+.wd-notes summary { cursor: pointer; font-size: 14px; color: var(--t-ink3); font-weight: 500; }
+.wd-notes ul { padding-left: 18px; margin: 10px 0 0; }
+.wd-notes li { color: var(--t-ink3); font-size: 13px; line-height: 1.6; margin-bottom: 6px; }
+
+@media (max-width: 620px) {
+  .wd { padding: 18px 12px calc(32px + env(safe-area-inset-bottom)); }
+  .wd-top { padding: 4px; }
+  .wd-title { font-size: 22px; }
+  .wd-card { padding: 20px 18px; border-radius: 20px; }
+  .wd-h { font-size: 18px; }
+  .wd-cap { font-size: 13px; margin-bottom: 14px; }
+  .wd-hero-big { font-size: 28px; margin-bottom: 16px; }
+  .wd-hero-big .u { font-size: 20px; }
+  .wd-stat { padding: 12px 14px; }
+  .wd-stat .n { font-size: 19px; }
+  .wd-peak { font-size: 13px; row-gap: 2px; }
+  .wd-chip { min-width: 68px; padding: 9px 10px; }
+  .wd-chart text { font-size: 13px; }
+  .wd-tablewrap { overflow: visible; margin: 0; }
+  .wd-table, .wd-table tbody { display: block; }
+  .wd-table thead { display: none; }
+  .wd-table tr { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "name badge" "seat seat" "tel link";
+    column-gap: 8px; row-gap: 12px; padding: 16px 0; border-top: 1px solid var(--t-line); }
+  .wd-table td { display: block; padding: 0; border: 0; white-space: normal; min-width: 0; }
+  .wd-table tr.grp { display: block; border-top: 0; padding: 18px 0 0; }
+  .wd-table tr.grp:first-child { padding-top: 0; }
+  .wd-table tr.grp td { padding: 0; }
+  .wd-table tr.grp + tr { border-top: 0; }
+  .wd-table .c-name { grid-area: name; }
+  .wd-table .c-badge { grid-area: badge; align-self: start; }
+  .wd-table .wd-seat { grid-area: seat; min-width: 0; }
+  .wd-table .c-tel { grid-area: tel; }
+  .wd-table .c-link { grid-area: link; justify-self: end; text-align: right; }
+  .wd-seat .bar { height: 8px; border-radius: 4px; }
+  .wd-btn { padding: 10px 13px; font-size: 14px; }
+  .wd-more { padding: 15px; }
+}
+@media (max-width: 360px) {
+  .wd-table tr { grid-template-areas: "name badge" "seat seat" "tel tel" "link link"; }
+  .wd-table .c-link { justify-self: start; text-align: left; }
+  .wd-stats { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="wd">
+  <header class="wd-top">
+    <p class="wd-eyebrow">완도 낚시배 출항 현황</p>
+    <h1 class="wd-title">날짜를 고르면<br>그날 나가는 배를 보여드려요</h1>
+    <p class="wd-sub"><span id="fresh">불러오는 중…</span><button class="wd-reload" id="reload" type="button">새로고침</button></p>
+  </header>
+
+  <section><div class="wd-chips" id="tabs" role="group" aria-label="날짜 선택"></div></section>
+
+  <section class="wd-card">
+    <div class="wd-hero-day" id="k-day"></div>
+    <div class="wd-hero-big"><span class="v"><span id="k-sail">—</span><span class="u">척</span></span>이 출항해요</div>
+    <div class="wd-stats">
+      <div class="wd-stat"><div class="l">예약 인원</div><div class="n"><span id="k-people">—</span><span class="u">명</span></div></div>
+      <div class="wd-stat"><div class="l">가장 많이 가는 어종</div><div class="n"><span id="k-top">—</span></div></div>
+    </div>
+    <p class="wd-peak">이번 주 가장 붐비는 날은&nbsp;<b id="p-day">—</b>·&nbsp;<b><span id="p-sail">—</span>척</b>·&nbsp;<b><span id="p-people">—</span>명</b></p>
+  </section>
+
+  <section class="wd-card">
+    <h2 class="wd-h">어종별로 보면</h2>
+    <p class="wd-cap">출항하는 배를 대상 어종으로 묶었어요. 막대 길이는 예약 인원이에요.</p>
+    <div class="wd-chart" id="species"></div>
+  </section>
+
+  <section class="wd-card">
+    <h2 class="wd-h">배 목록</h2>
+    <p class="wd-cap">완도항 낚시배 66척이에요. 출항하는 배가 위에 있고, 전화를 누르면 바로 걸려요.</p>
+    <div class="wd-tablewrap">
+      <table class="wd-table">
+        <thead><tr><th>선사 · 어종</th><th>출항</th><th>예약 / 정원</th><th>연락처</th><th>예약 페이지</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div id="more"></div>
+  </section>
+
+  <details class="wd-notes">
+    <summary>숫자는 이렇게 읽어요</summary>
+    <ul>
+      <li>날짜마다 예약 페이지의 예약 인원(예약확정·입금대기·예약자 명단의 인원 합, 또는 선상24의 "예약/N명")과 정원(예약 인원 + 남은 자리)을 읽었어요. "예약마감" 같은 문구가 아니라 숫자로 판단해요.</li>
+      <li>예약이 1명 이상이면 출항으로 봤어요. 날씨나 최소 인원 미달로 취소될 수 있어요.</li>
+      <li>어종은 선사가 그날 일정에 올린 대상 어종이에요. 같은 배라도 날짜마다 다를 수 있어요.</li>
+      <li>예약 사이트는 새벽 4시부터 밤 10시까지 1시간마다 다시 읽어요. 어떤 사이트를 그 시간에 못 읽으면 직전 값을 그대로 두고 배 이름 아래에 표시해요. 이 화면은 열어 둔 동안 10분마다 새 데이터를 확인해요.</li>
+      <li>점검·일정 없음·출항 취소로 올라온 날은 "휴항"으로 묶었어요.</li>
+      <li>전화·밴드로만 예약받는 배는 출항 여부와 인원을 알 수 없어 "확인 불가"로 두고 합계에서 뺐어요. 이 배들의 어종은 등록된 주력 어종이에요.</li>
+    </ul>
+  </details>
+</main>
+
+<script>
+const num = (v) => (v === null || v === undefined || v === '' ? null : +v);
+const fmt = d3.format(',');
+const S = { week: [], daily: [], species: [], sel: null, showOff: true };
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+
+function compute(week) {
+  const sail = week.filter((r) => r.sailing === '예');
+  const species = d3.flatRollup(sail, (v) => ({ boats: v.length, people: d3.sum(v, (r) => num(r.booked) || 0) }), (r) => r.date, (r) => r.target)
+    .map(([date, target, s]) => ({ date, target, boats: s.boats, people: s.people }));
+  const daily = [];
+  for (const [date, rows] of d3.group(week, (r) => r.date)) {
+    const s = rows.filter((r) => r.sailing === '예');
+    const top = d3.greatest(species.filter((x) => x.date === date), (x) => x.people);
+    daily.push({ date, day: rows[0].day, sailing: s.length, people: d3.sum(s, (r) => num(r.booked) || 0), topTarget: top ? top.target : '' });
+  }
+  daily.sort((a, b) => d3.ascending(a.date, b.date));
+  return { species, daily };
+}
+
+async function load() {
+  try {
+    const week = await d3.csv('data.csv?t=' + Date.now());
+    const { species, daily } = compute(week);
+    Object.assign(S, { week, species, daily });
+    if (!S.sel || !daily.some((d) => d.date === S.sel)) S.sel = daily.length ? daily[0].date : null;
+    renderAll();
+  } catch (e) {
+    $('fresh').textContent = '데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.';
+  }
+}
+
+function renderAll() { renderFresh(); renderPeak(); renderDay(); }
+function renderDay() { renderTabs(); renderKpi(); renderSpecies(); renderRows(); renderMore(); }
+
+function renderFresh() {
+  const days = [...new Set(S.week.map((r) => r.day))];
+  const cnt = d3.rollup(S.week.filter((r) => r.checked_at), (v) => v.length, (r) => r.checked_at);
+  const last = cnt.size ? d3.greatest([...cnt], (e) => e[1])[0] : '—';
+  $('fresh').textContent = `${days[0]} ~ ${days[days.length - 1]} · 마지막 갱신 ${last} · `;
+}
+function renderPeak() {
+  const p = d3.greatest(S.daily, (d) => d.people);
+  $('p-day').textContent = p ? p.day : '—'; $('p-sail').textContent = p ? p.sailing : '—'; $('p-people').textContent = p ? fmt(p.people) : '—';
+}
+function renderTabs() {
+  const box = $('tabs'); box.replaceChildren();
+  S.daily.forEach((r) => {
+    const b = el('button', 'wd-chip'); b.type = 'button';
+    b.append(el('span', 'd', r.day), el('span', 'p', `${r.sailing}척 · ${fmt(r.people)}명`));
+    b.setAttribute('aria-pressed', r.date === S.sel ? 'true' : 'false');
+    b.addEventListener('click', () => { S.sel = r.date; renderDay(); });
+    box.append(b);
+  });
+}
+function renderKpi() {
+  const r = S.daily.find((d) => d.date === S.sel);
+  $('k-day').textContent = r ? r.day : '';
+  $('k-sail').textContent = r ? fmt(r.sailing) : '—';
+  $('k-people').textContent = r ? fmt(r.people) : '—';
+  $('k-top').textContent = r && r.topTarget ? r.topTarget : '—';
+}
+function renderSpecies() {
+  const box = $('species'); box.replaceChildren();
+  const rows = S.species.filter((r) => r.date === S.sel).sort((a, b) => b.people - a.people);
+  if (!rows.length) { box.append(el('p', 'wd-empty', '이날은 출항하는 배가 없어요.')); return; }
+  const W = box.clientWidth || 600, rowH = 44, m = { r: 92 };
+  const svg = d3.select(box).append('svg').attr('role', 'img').attr('aria-label', '어종별 예약 인원 막대 그래프');
+  const tmp = svg.append('g'); rows.forEach((r) => tmp.append('text').text(r.target));
+  const L = (d3.max(tmp.selectAll('text').nodes(), (n) => n.getComputedTextLength()) || 50) + 16; tmp.remove();
+  const H = rows.length * rowH;
+  svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.people) || 1]).range([L, Math.max(L + 40, W - m.r)]);
+  const y = d3.scaleBand().domain(rows.map((r) => r.target)).range([0, H]).padding(0.42);
+  const rr = y.bandwidth() / 2;
+  const g = svg.selectAll('g.r').data(rows).join('g');
+  g.append('text').attr('x', 0).attr('y', (r) => y(r.target) + rr).attr('dy', '0.35em').text((r) => r.target);
+  g.append('rect').attr('class', 'wd-track').attr('x', L).attr('y', (r) => y(r.target)).attr('height', y.bandwidth()).attr('rx', rr).attr('width', x.range()[1] - L);
+  g.append('rect').attr('class', 'wd-bar').attr('x', L).attr('y', (r) => y(r.target)).attr('height', y.bandwidth()).attr('rx', rr)
+    .attr('width', (r) => Math.max(y.bandwidth(), x(r.people) - L));
+  g.append('text').attr('class', 'wd-val').attr('x', x.range()[1] + 10).attr('y', (r) => y(r.target) + rr).attr('dy', '0.35em').text((r) => `${r.people}명 · ${r.boats}척`);
+}
+
+const ord = { '예': 0, '아니오': 1, '휴항': 2, '미확인': 3 };
+const dayBoats = () => S.week.filter((r) => r.date === S.sel)
+  .sort((a, b) => (ord[a.sailing] ?? 9) - (ord[b.sailing] ?? 9) || (num(b.booked) || 0) - (num(a.booked) || 0));
+
+function renderRows() {
+  const tb = $('rows'); tb.replaceChildren();
+  const rows = dayBoats();
+  const cls = { '예': 'yes', '미확인': 'unk', '아니오': 'no', '휴항': 'rest' };
+  const label = { '예': '출항', '아니오': '예약 없음', '휴항': '휴항', '미확인': '확인 불가' };
+  const go = rows.filter((r) => r.sailing === '예'), off = rows.filter((r) => r.sailing !== '예');
+  const grp = (t) => { const tr = tb.insertRow(); tr.className = 'grp'; const td = tr.insertCell(); td.colSpan = 5; td.textContent = t; };
+  const add = (r) => {
+    const tr = tb.insertRow(); const isGo = r.sailing === '예'; tr.className = isGo ? 'go' : 'off';
+    const nc = tr.insertCell(); nc.className = 'c-name';
+    const sp = el('div', 'wd-spec', r.species || '어종 정보 없음'); if (r.note) sp.title = r.note;
+    if ((r.note || '').includes('직전 값')) sp.textContent += ` · 직전 값(${r.checked_at || '—'})`;
+    nc.append(el('div', 'wd-name', r.boat), sp);
+    const bc = tr.insertCell(); bc.className = 'c-badge';
+    bc.append(el('span', 'wd-badge ' + (cls[r.sailing] || 'unk'), (r.sailing === '휴항' && r.status) ? r.status : (label[r.sailing] || r.sailing)));
+    const sc = tr.insertCell(); sc.className = 'wd-seat';
+    const bk = num(r.booked), cap = num(r.capacity);
+    if (bk === null && cap === null) sc.append(el('span', 'wd-dash', '—'));
+    else {
+      const t = el('div', 't'); t.append(document.createTextNode(bk === null ? '—' : String(bk)), el('span', 'c', ' / ' + (cap === null ? '—' : cap) + '명'));
+      if (bk !== null && cap && bk >= cap) t.append(el('span', 'full', '만석'));
+      sc.append(t);
+      if (cap) { const bar = el('div', 'bar'); const i = el('i'); i.style.width = Math.min(100, Math.round(((bk || 0) / cap) * 100)) + '%'; bar.append(i); sc.append(bar); }
+    }
+    const pc = tr.insertCell(); pc.className = 'c-tel';
+    const digits = (r.phone || '').replace(/[^0-9]/g, '');
+    if (digits.length >= 9) { const a = el('a', 'wd-btn' + (isGo ? ' blue' : ''), r.phone); a.href = 'tel:' + digits; pc.append(a); }
+    else pc.append(el('span', 'wd-dash', '—'));
+    const lc = tr.insertCell(); lc.className = 'c-link';
+    if (r.url && /^https?:\/\//.test(r.url)) { const a = el('a', 'wd-btn', (r.site || '열기') + ' ↗'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; lc.append(a); }
+    else lc.append(el('span', 'wd-dash', r.site || '—'));
+  };
+  grp(go.length ? `출항해요 · ${go.length}척` : '이날은 출항하는 배가 없어요');
+  go.forEach(add);
+  if (S.showOff && off.length) { grp(`안 나가거나 확인할 수 없어요 · ${off.length}척`); off.forEach(add); }
+}
+function renderMore() {
+  const box = $('more'); box.replaceChildren();
+  const off = dayBoats().filter((r) => r.sailing !== '예').length;
+  if (!off) return;
+  const b = el('button', 'wd-more', S.showOff ? '출항하는 배만 보기' : `나머지 ${off}척도 보기`); b.type = 'button';
+  b.addEventListener('click', () => { S.showOff = !S.showOff; renderRows(); renderMore(); });
+  box.append(b);
+}
+
+$('reload').addEventListener('click', load);
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderSpecies, 150); });
+setInterval(load, 10 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+load();
+</script>
+</body>
+</html>

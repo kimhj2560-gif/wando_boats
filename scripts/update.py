@@ -63,9 +63,9 @@ class Fetcher:
             html = self.samples.get(url)
         else:
             html = None
-            for attempt in range(3):
+            for attempt in range(2):
                 try:
-                    r = self.s.get(url, timeout=30)
+                    r = self.s.get(url, timeout=(10, 30))
                     if r.status_code == 200:
                         if encoding:
                             r.encoding = encoding

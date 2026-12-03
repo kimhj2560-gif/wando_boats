@@ -259,7 +259,7 @@ def collect(master, dates, fx):
     """returns {url: (parsed_dict or None)}"""
     results = {}
     months = month_keys(dates)
-    for url in sorted({b['url'] for b in master if b['online']}):
+    for url in sorted({b['url'] for b in master if b['online'] and not b.get('external')}):
         parsed, ok = {}, False
         try:
             if 'sunsang24.com' in url:
@@ -325,6 +325,7 @@ def pick(parsed, boat, ds):
 
 
 MASTER = []
+EXTERNAL_RUN = False
 
 
 def build(master, results, dates, checked_at, prev):
@@ -340,6 +341,12 @@ def build(master, results, dates, checked_at, prev):
                  'phone': b['phone'], 'booked': '', 'capacity': '', 'note': '', 'checked_at': checked_at}
             if not b['online']:
                 r.update(status='전화·밴드 예약', sailing='미확인')
+                rows.append(r); continue
+            if b.get('external') and not EXTERNAL_RUN:
+                p = prev.get((ds, b['boat']))
+                if p:
+                    rows.append({**r, **{k: p.get(k, '') for k in cols if k in p}}); continue
+                r.update(status='확인 전', sailing='미확인', note='매일 아침 별도로 확인해요')
                 rows.append(r); continue
             x = pick(parsed, b, ds) if parsed else None
             if x is None:
@@ -418,7 +425,7 @@ def main():
             prev[(r['date'], r['boat'])] = r
 
     results = collect(master, dates, fx)
-    online_urls = {b['url'] for b in master if b['online']}
+    online_urls = {b['url'] for b in master if b['online'] and not b.get('external')}
     failed = [u for u in online_urls if not results.get(u)]
     cols, rows, problems = build(master, results, dates, checked_at, prev)
 

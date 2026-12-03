@@ -1,0 +1,928 @@
+[
+ {
+  "boat": "행복드림호",
+  "port": "완도항",
+  "site": "선상24",
+  "url": "https://happydream.sunsang24.com/ship/schedule_fleet",
+  "phone": "010-4142-9779",
+  "default_target": "참돔",
+  "default_species": "참돔 타이라바",
+  "online": true,
+  "known_capacity": 18,
+  "page_names": [
+   "행복드림호"
+  ]
+ },
+ {
+  "boat": "행복드림2호",
+  "port": "완도항",
+  "site": "선상24",
+  "url": "https://happydream.sunsang24.com/ship/schedule_fleet",
+  "phone": "010-5101-7400",
+  "default_target": "참돔",
+  "default_species": "참돔 타이라바",
+  "online": true,
+  "known_capacity": 18,
+  "page_names": [
+   "행복드림2호"
+  ]
+ },
+ {
+  "boat": "덕호",
+  "port": "완도항",
+  "site": "선상24",
+  "url": "https://dukho.sunsang24.com/ship/schedule_fleet",
+  "phone": "010-2881-8756",
+  "default_target": "주꾸미",
+  "default_species": "주꾸미 선상",
+  "online": true,
+  "known_capacity": 20,
+  "page_names": [
+   "덕호"
+  ]
+ },
+ {
+  "boat": "캡틴이프로호",
+  "port": "완도항",
+  "site": "선상24",
+  "url": "https://2pro.sunsang24.com/ship/schedule_fleet",
+  "phone": "010-4450-1114",
+  "default_target": "방어",
+  "default_species": "방어 선상",
+  "online": true,
+  "known_capacity": 17,
+  "page_names": [
+   "캡틴이프로호"
+  ]
+ },
+ {
+  "boat": "이프로1호",
+  "port": "완도항",
+  "site": "선상24",
+  "url": "https://2pro.sunsang24.com/ship/schedule_fleet",
+  "phone": "010-4450-1114",
+  "default_target": "주꾸미",
+  "default_species": "주꾸미 루어",
+  "online": true,
+  "known_capacity": 20,
+  "page_names": [
+   "이프로1호"
+  ]
+ },
+ {
+  "boat": "씨헌터호",
+  "port": "완도항",
+  "site": "클럽씨피싱",
+  "url": "http://www.clubseawando.co.kr/reservation",
+  "phone": "010-2956-3600",
+  "default_target": "방어",
+  "default_species": "방어·부시리 지깅",
+  "online": true,
+  "known_capacity": 18,
+  "page_names": [
+   "씨헌터호"
+  ]
+ },
+ {
+  "boat": "거정호",
+  "port": "완도항",
+  "site": "클럽씨피싱",
+  "url": "http://www.clubseawando.co.kr/reservation",
+  "phone": "010-2956-3600",
+  "default_target": "방어",
+  "default_species": "방어·부시리 지깅",
+  "online": true,
+  "known_capacity": 17,
+  "page_names": [
+   "거정호"
+  ]
+ },
+ {
+  "boat": "루비호",
+  "port": "완도항",
+  "site": "클럽씨피싱",
+  "url": "http://www.clubseawando.co.kr/reservation",
+  "phone": "010-2956-3600",
+  "default_target": "방어",
+  "default_species": "방어·부시리 지깅",
+  "online": true,
+  "known_capacity": 16,
+  "page_names": [
+   "루비호"
+  ]
+ },
+ {
+  "boat": "새시대호",
+  "port": "완도항",
+  "site": "클럽씨피싱",
+  "url": "http://www.clubseawando.co.kr/reservation",
+  "phone": "010-2956-3600",
+  "default_target": "방어",
+  "default_species": "방어 지깅",
+  "online": true,
+  "known_capacity": 16,
+  "page_names": [
+   "새시대호"
+  ]
+ },
+ {
+  "boat": "청해호",
+  "port": "완도항",
+  "site": "클럽씨피싱",
+  "url": "http://www.clubseawando.co.kr/reservation",
+  "phone": "010-2956-3600",
+  "default_target": "방어",
+  "default_species": "방어·부시리 지깅",
+  "online": true,
+  "known_capacity": 17,
+  "page_names": [
+   "청해호"
+  ]
+ },
+ {
+  "boat": "바이브1호",
+  "port": "완도항",
+  "site": "더피싱",
+  "url": "https://vibe.thefishing.kr/index.php?mid=bk",
+  "phone": "010-7153-4936",
+  "default_target": "방어",
+  "default_species": "방어 지깅",
+  "online": true,
+  "known_capacity": 14,
+  "page_names": [
+   "바이브호",
+   "바이브1호"
+  ]
+ },
+ {
+  "boat": "바이브2호",
+  "port": "완도항",
+  "site": "더피싱",
+  "url": "https://vibe.thefishing.kr/index.php?mid=bk",
+  "phone": "010-7206-3700",
+  "default_target": "참돔",
+  "default_species": "참돔 타이라바",
+  "online": true,
+  "known_capacity": 11,
+  "page_names": [
+   "바이브2호"
+  ]
+ },
+ {
+  "boat": "오렌지호",
+  "port": "완도항",
+  "site": "더피싱",
+  "url": "https://orange.thefishing.kr/index.php?mid=bk",
+  "phone": "010-6479-6989",
+  "default_target": "갈치",
+  "default_species": "갈치",
+  "online": true,
+  "known_capacity": 17,
+  "page_names": [
+   "오렌지호"
+  ]
+ },
+ {
+  "boat": "일신호",
+  "port": "완도항",
+  "site": "더피싱",
+  "url": "https://ilsin.thefishing.kr/index.php?mid=bk",
+  "phone": "010-4585-9993",
+  "default_target": "방어",
+  "default_species": "방어 지깅",
+  "online": true,
+  "known_capacity": 16,
+  "page_names": [
+   "일신호"
+  ]
+ },
+ {
+  "boat": "더킹호",
+  "port": "완도항",
+  "site": "선상24",
+  "url": "https://thekingho.sunsang24.com/ship/schedule_fleet",
+  "phone": "010-2049-6400",
+  "default_target": "방어",
+  "default_species": "대방어 지깅",
+  "online": true,
+  "known_capacity": 16,
+  "page_names": [
+   "더킹호"
+  ]
+ },
+ {
+  "boat": "시미터피싱",
+  "port": "완도항",
+  "site": "선상24",
+  "url": "https://scimitar.sunsang24.com/ship/schedule_fleet",
+  "phone": "010-6462-4179",
+  "default_target": "방어",
+  "default_species": "방어 지깅",
+  "online": true,
+  "known_capacity": 15,
+  "page_names": [
+   "시미터피싱"
+  ]
+ },
+ {
+  "boat": "쓰리스타호",
+  "port": "완도항",
+  "site": "선상24",
+  "url": "https://scimitar.sunsang24.com/ship/schedule_fleet",
+  "phone": "010-4004-9919",
+  "default_target": "참돔",
+  "default_species": "참돔·쏨뱅이",
+  "online": true,
+  "known_capacity": 20,
+  "page_names": [
+   "쓰리스타호"
+  ]
+ },
+ {
+  "boat": "용주피싱호",
+  "port": "완도항",
+  "site": "선상24",
+  "url": "https://scimitar.sunsang24.com/ship/schedule_fleet",
+  "phone": "010-9114-8063",
+  "default_target": "방어",
+  "default_species": "방어 지깅",
+  "online": true,
+  "known_capacity": null,
+  "page_names": [
+   "용주피싱호"
+  ]
+ },
+ {
+  "boat": "섬사랑호",
+  "port": "완도항",
+  "site": "선상24",
+  "url": "https://islandlove.sunsang24.com/ship/schedule_fleet",
+  "phone": "010-2588-9165",
+  "default_target": "방어",
+  "default_species": "방어 지깅",
+  "online": true,
+  "known_capacity": 15,
+  "page_names": [
+   "섬사랑호"
+  ]
+ },
+ {
+  "boat": "트윈스호",
+  "port": "약산 득암항",
+  "site": "선상24",
+  "url": "https://twins.sunsang24.com/ship/schedule_fleet",
+  "phone": "010-3162-6324",
+  "default_target": "주꾸미",
+  "default_species": "주꾸미",
+  "online": true,
+  "known_capacity": 11,
+  "page_names": [
+   "트윈스호"
+  ]
+ },
+ {
+  "boat": "썬레드호",
+  "port": "완도항",
+  "site": "자체 홈페이지",
+  "url": "https://wandosun.cafe24.com/bbs/board.php?bo_table=yeyak",
+  "phone": "010-3615-8223",
+  "default_target": "방어",
+  "default_species": "방어",
+  "online": true,
+  "known_capacity": 16,
+  "page_names": [
+   "썬레드호"
+  ]
+ },
+ {
+  "boat": "완도서경낚시",
+  "port": "완도항",
+  "site": "자체 홈페이지",
+  "url": "http://skfish.cafe24.com/main.php?menu=&sub=wdkal_m2_2&year=2026&month=12&month2=12",
+  "phone": "",
+  "default_target": "공지 없음",
+  "default_species": "갈치·방어·열기 중 (날짜별 공지 없음)",
+  "online": true,
+  "known_capacity": null,
+  "page_names": [
+   "완도서경낚시"
+  ]
+ },
+ {
+  "boat": "등대피싱",
+  "port": "완도항",
+  "site": "선상24",
+  "url": "https://light.sunsang24.com/ship/schedule_fleet",
+  "phone": "010-9151-2582",
+  "default_target": "갯바위",
+  "default_species": "참돔·감성돔 갯바위",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "등대피싱"
+  ]
+ },
+ {
+  "boat": "파랑새호",
+  "port": "완도항",
+  "site": "선상24",
+  "url": "https://bluebird.sunsang24.com/ship/schedule_fleet",
+  "phone": "010-7172-8557",
+  "default_target": "참돔",
+  "default_species": "참돔 타이라바",
+  "online": true,
+  "known_capacity": 18,
+  "page_names": [
+   "파랑새호"
+  ]
+ },
+ {
+  "boat": "늘빛호",
+  "port": "완도항",
+  "site": "자체 홈페이지",
+  "url": "http://www.nulbitho.co.kr/bbs/page.php?hid=reservationStatus&ship=M",
+  "phone": "",
+  "default_target": "방어",
+  "default_species": "방어 지깅",
+  "online": true,
+  "known_capacity": 17,
+  "page_names": [
+   "늘빛호"
+  ]
+ },
+ {
+  "boat": "킹메이커호",
+  "port": "완도항",
+  "site": "클럽씨피싱",
+  "url": "http://www.clubseawando.co.kr/reservation",
+  "phone": "010-2956-3600",
+  "default_target": "방어",
+  "default_species": "농어·문어 (등록 정보)",
+  "online": true,
+  "known_capacity": null,
+  "page_names": [
+   "킹메이커",
+   "킹메이커호"
+  ]
+ },
+ {
+  "boat": "골드호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EA%B3%A8%EB%93%9C%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "감성돔",
+  "default_species": "감성돔 찌낚시 (등록 정보)",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "골드호"
+  ]
+ },
+ {
+  "boat": "구구호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EA%B5%AC%EA%B5%AC%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "010-9669-1007",
+  "default_target": "정보 없음",
+  "default_species": "정보 없음",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "구구호"
+  ]
+ },
+ {
+  "boat": "국제호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EA%B5%AD%EC%A0%9C%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "갈치",
+  "default_species": "갈치·한치 (등록 정보)",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "국제호"
+  ]
+ },
+ {
+  "boat": "뉴보디가드호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EB%89%B4%EB%B3%B4%EB%94%94%EA%B0%80%EB%93%9C%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "010-5958-5958",
+  "default_target": "정보 없음",
+  "default_species": "정보 없음",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "뉴보디가드호"
+  ]
+ },
+ {
+  "boat": "뉴청산호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EB%89%B4%EC%B2%AD%EC%82%B0%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "010-3151-2004",
+  "default_target": "갈치",
+  "default_species": "갈치·고등어·한치 (등록 정보)",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "뉴청산호"
+  ]
+ },
+ {
+  "boat": "뉴청해호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EB%89%B4%EC%B2%AD%ED%95%B4%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "정보 없음",
+  "default_species": "정보 없음",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "뉴청해호"
+  ]
+ },
+ {
+  "boat": "뉴페이스호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EB%89%B4%ED%8E%98%EC%9D%B4%EC%8A%A4%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "정보 없음",
+  "default_species": "정보 없음",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "뉴페이스호"
+  ]
+ },
+ {
+  "boat": "늘빛2호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EB%8A%98%EB%B9%9B2%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "정보 없음",
+  "default_species": "정보 없음",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "늘빛2호"
+  ]
+ },
+ {
+  "boat": "다정호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EB%8B%A4%EC%A0%95%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "감성돔",
+  "default_species": "감성돔·참돔 (등록 정보)",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "다정호"
+  ]
+ },
+ {
+  "boat": "대광호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EB%8C%80%EA%B4%91%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "010-8755-1637",
+  "default_target": "감성돔",
+  "default_species": "감성돔 (등록 정보)",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "대광호"
+  ]
+ },
+ {
+  "boat": "대명피싱",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EB%8C%80%EB%AA%85%ED%94%BC%EC%8B%B1?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "010-4572-0616",
+  "default_target": "갈치",
+  "default_species": "갈치 (등록 정보)",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "대명피싱"
+  ]
+ },
+ {
+  "boat": "대성호(9.77톤)",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EB%8C%80%EC%84%B1%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "0507-1332-5768",
+  "default_target": "정보 없음",
+  "default_species": "정보 없음",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "대성호(9.77톤)"
+  ]
+ },
+ {
+  "boat": "대성호(2.43톤)",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EB%8C%80%EC%84%B1%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "0507-1332-5768",
+  "default_target": "정보 없음",
+  "default_species": "정보 없음",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "대성호(2.43톤)"
+  ]
+ },
+ {
+  "boat": "등대피싱2호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EB%93%B1%EB%8C%80%ED%94%BC%EC%8B%B12%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "갯바위",
+  "default_species": "갯바위 (등록 정보)",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "등대피싱2호"
+  ]
+ },
+ {
+  "boat": "라이온피쉬호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EB%9D%BC%EC%9D%B4%EC%98%A8%ED%94%BC%EC%89%AC%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "010-3451-1895",
+  "default_target": "감성돔",
+  "default_species": "감성돔 (등록 정보)",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "라이온피쉬호"
+  ]
+ },
+ {
+  "boat": "만민호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EB%A7%8C%EB%AF%BC%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "정보 없음",
+  "default_species": "정보 없음",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "만민호"
+  ]
+ },
+ {
+  "boat": "모닝호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EB%AA%A8%EB%8B%9D%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "010-4048-2846",
+  "default_target": "방어",
+  "default_species": "방어 (등록 정보)",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "모닝호"
+  ]
+ },
+ {
+  "boat": "미조호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EB%AF%B8%EC%A1%B0%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "갈치",
+  "default_species": "갈치 (등록 정보)",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "미조호"
+  ]
+ },
+ {
+  "boat": "바이킹1호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EB%B0%94%EC%9D%B4%ED%82%B91%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "정보 없음",
+  "default_species": "정보 없음",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "바이킹1호"
+  ]
+ },
+ {
+  "boat": "빅마마호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EB%B9%85%EB%A7%88%EB%A7%88%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "정보 없음",
+  "default_species": "정보 없음",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "빅마마호"
+  ]
+ },
+ {
+  "boat": "빙그레호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EB%B9%99%EA%B7%B8%EB%A0%88%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "정보 없음",
+  "default_species": "정보 없음",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "빙그레호"
+  ]
+ },
+ {
+  "boat": "삼삼호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EC%82%BC%EC%82%BC%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "정보 없음",
+  "default_species": "정보 없음",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "삼삼호"
+  ]
+ },
+ {
+  "boat": "세이브호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EC%84%B8%EC%9D%B4%EB%B8%8C%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "010-9801-0082",
+  "default_target": "참돔",
+  "default_species": "농어·문어·열기·참돔·우럭 (등록 정보)",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "세이브호"
+  ]
+ },
+ {
+  "boat": "수진호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EC%88%98%EC%A7%84%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "감성돔",
+  "default_species": "감성돔 찌낚시 (등록 정보)",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "수진호"
+  ]
+ },
+ {
+  "boat": "연하호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EC%97%B0%ED%95%98%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "감성돔",
+  "default_species": "감성돔 (등록 정보)",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "연하호"
+  ]
+ },
+ {
+  "boat": "완도명성호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EC%99%84%EB%8F%84%EB%AA%85%EC%84%B1%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "010-6277-0694",
+  "default_target": "방어",
+  "default_species": "열기·방어·갈치 (등록 정보)",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "완도명성호"
+  ]
+ },
+ {
+  "boat": "완도스토리호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EC%99%84%EB%8F%84%EC%8A%A4%ED%86%A0%EB%A6%AC%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "010-6305-9876",
+  "default_target": "참돔",
+  "default_species": "참돔·방어·문어 (등록 정보)",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "완도스토리호"
+  ]
+ },
+ {
+  "boat": "은솔호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EC%9D%80%EC%86%94%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "감성돔",
+  "default_species": "감성돔·참돔·벵에돔 (등록 정보)",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "은솔호"
+  ]
+ },
+ {
+  "boat": "일성호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EC%9D%BC%EC%84%B1%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "정보 없음",
+  "default_species": "정보 없음",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "일성호"
+  ]
+ },
+ {
+  "boat": "제니스호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EC%A0%9C%EB%8B%88%EC%8A%A4%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "010-7942-9809",
+  "default_target": "우럭",
+  "default_species": "우럭 (등록 정보)",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "제니스호"
+  ]
+ },
+ {
+  "boat": "주도낚시호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EC%A3%BC%EB%8F%84%EB%82%9A%EC%8B%9C%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "정보 없음",
+  "default_species": "정보 없음",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "주도낚시호"
+  ]
+ },
+ {
+  "boat": "지오레저호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EC%A7%80%EC%98%A4%EB%A0%88%EC%A0%80%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "감성돔",
+  "default_species": "감성돔·참돔·벵에돔 (등록 정보)",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "지오레저호"
+  ]
+ },
+ {
+  "boat": "지오호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EC%A7%80%EC%98%A4%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "010-4587-8713",
+  "default_target": "감성돔",
+  "default_species": "감성돔·참돔·문어 (등록 정보)",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "지오호"
+  ]
+ },
+ {
+  "boat": "지월호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EC%A7%80%EC%9B%94%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "010-5310-4157",
+  "default_target": "감성돔",
+  "default_species": "감성돔·문어·참돔·주꾸미 (등록 정보)",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "지월호"
+  ]
+ },
+ {
+  "boat": "청산호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EC%B2%AD%EC%82%B0%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "010-3151-2004",
+  "default_target": "정보 없음",
+  "default_species": "정보 없음",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "청산호"
+  ]
+ },
+ {
+  "boat": "최선장호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%EC%B5%9C%EC%84%A0%EC%9E%A5%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "정보 없음",
+  "default_species": "정보 없음",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "최선장호"
+  ]
+ },
+ {
+  "boat": "태광호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%ED%83%9C%EA%B4%91%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "정보 없음",
+  "default_species": "정보 없음",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "태광호"
+  ]
+ },
+ {
+  "boat": "태성호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%ED%83%9C%EC%84%B1%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "정보 없음",
+  "default_species": "정보 없음",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "태성호"
+  ]
+ },
+ {
+  "boat": "풍산호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%ED%92%8D%EC%82%B0%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "감성돔",
+  "default_species": "감성돔·참돔 (등록 정보)",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "풍산호"
+  ]
+ },
+ {
+  "boat": "해원1호",
+  "port": "완도항",
+  "site": "배 정보(낚시고)",
+  "url": "https://naksigo.com/boat/%ED%95%B4%EC%9B%901%ED%98%B8?port=%EC%99%84%EB%8F%84%ED%95%AD",
+  "phone": "",
+  "default_target": "감성돔",
+  "default_species": "감성돔 (등록 정보)",
+  "online": false,
+  "known_capacity": null,
+  "page_names": [
+   "해원1호"
+  ]
+ }
+]

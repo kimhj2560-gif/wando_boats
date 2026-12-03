@@ -151,6 +151,12 @@ def parse_thefishing(html):
             img = tds[2].find('img', src=re.compile(r'r_x_\d+'))
             remaining = int(re.search(r'r_x_(\d+)', img['src']).group(1)) if img else None
             rtext = tds[2].get_text(' ', strip=True)
+            if remaining is None:
+                m = re.search(r'(\d+)\s*명', rtext)
+                if m:
+                    remaining = int(m.group(1))
+                elif '완료' in rtext or '마감' in rtext:
+                    remaining = 0
             rec = {'target': kind, 'note': '', 'no_trip': False, 'booked': booked,
                    'capacity': (booked + remaining) if remaining is not None else None}
             if remaining is None and any(k in rtext for k in ('휴무', '휴항', '점검', '취소')):

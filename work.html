@@ -89,12 +89,40 @@ table.t td:first-child { font-weight: 600; }
   .wd-title { font-size: 22px; }
   .wd-card { padding: 20px 16px; border-radius: 20px; }
   .hero-big { font-size: 28px; }
-  .grid { grid-template-columns: repeat(2, 1fr); }
-  .stat .n { font-size: 18px; }
+  .grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat { padding: 12px 10px; border-radius: 14px; }
+  .stat .l { font-size: 12px; }
+  .stat .n { font-size: 17px; }
+  .stat .n small { font-size: 12px; }
+  .stat .s { font-size: 11px; }
+  .big-sentence { font-size: 21px; }
   table.t td { font-size: 13px; padding: 11px 3px; }
   table.t th { padding: 0 3px 8px; }
   table.t .hide-m { display: none; }
 }
+.big-sentence { font-size: 24px; font-weight: 800; line-height: 1.4; margin: 8px 0 18px; }
+.big-sentence em { font-style: normal; color: var(--t-blue); }
+.why { font-size: 14px; color: var(--t-ink2); line-height: 1.7; background: var(--t-gray-soft); border-radius: 14px; padding: 12px 14px; margin-top: 12px; }
+.why b { color: var(--t-ink); }
+.hint { font-size: 12px; color: var(--t-ink3); margin: 10px 2px 0; }
+.list { display: flex; flex-direction: column; }
+.row { display: grid; grid-template-columns: 74px 1fr 92px; gap: 10px; align-items: center; padding: 13px 4px; border-top: 1px solid var(--t-line); cursor: pointer; }
+.row:first-child { border-top: 0; }
+.row.on { background: var(--t-blue-soft); border-radius: 12px; border-top-color: transparent; }
+.row.on + .row { border-top-color: transparent; }
+.row .dte { font-size: 15px; font-weight: 700; }
+.row .dte small { display: block; font-size: 12px; font-weight: 500; color: var(--t-ink3); margin-top: 2px; }
+.row .bar { height: 10px; border-radius: 5px; background: var(--t-gray-soft); overflow: hidden; }
+.row .bar i { display: block; height: 100%; border-radius: 5px; background: var(--t-blue); }
+.row .kg { font-size: 13px; color: var(--t-ink2); margin-top: 5px; font-variant-numeric: tabular-nums; }
+.row .kg b { color: var(--t-ink); font-size: 15px; }
+.row .rt { text-align: right; font-variant-numeric: tabular-nums; }
+.row .rt b { display: block; font-size: 15px; }
+.row .rt small { font-size: 12px; color: var(--t-ink3); }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; color: #fff; background: var(--t-orange); border-radius: 6px; padding: 1px 6px; margin-left: 4px; vertical-align: 1px; }
+.insight { font-size: 16px; font-weight: 700; line-height: 1.5; margin: 4px 0 14px; }
+.insight em { font-style: normal; color: var(--t-blue); }
+.sub-h { font-size: 15px; font-weight: 700; margin: 22px 0 6px; }
 </style>
 </head>
 <body>
@@ -103,64 +131,52 @@ table.t td:first-child { font-weight: 600; }
 
   <header class="wd-top">
     <p class="wd-eyebrow">생선손질 작업·매출</p>
-    <h1 class="wd-title">예약을 보고<br>작업량을 미리 짐작해요</h1>
+    <h1 class="wd-title" id="title">작업량 미리 보기</h1>
     <p class="wd-sub" id="fresh">불러오는 중…</p>
   </header>
 
-  <section><div class="wd-chips" id="tabs" role="group" aria-label="예측 날짜 선택"></div></section>
-
   <section class="wd-card" id="hero">
     <div class="hero-day" id="h-day"></div>
-    <div class="hero-big"><span class="v" id="h-kg">—</span><span class="u">kg</span> 작업 예상</div>
-    <p class="hero-range" id="h-range"></p>
+    <p class="big-sentence" id="h-sentence"></p>
     <div class="grid">
-      <div class="stat" id="s-staff"><div class="l">권장 작업 인원</div><div class="n"><span id="h-staff">—</span><small>명</small></div><div class="s" id="h-staff-s"></div></div>
-      <div class="stat"><div class="l">예상 매출</div><div class="n"><span id="h-amt">—</span><small>원</small></div><div class="s" id="h-amt-s"></div></div>
-      <div class="stat"><div class="l">1인 예상 몫</div><div class="n"><span id="h-net">—</span><small>원</small></div><div class="s">매출 ÷ (인원+1)</div></div>
+      <div class="stat"><div class="l">들어올 생선</div><div class="n">약 <span id="h-kg">—</span><small>kg</small></div></div>
+      <div class="stat" id="s-staff"><div class="l">필요한 사람</div><div class="n"><span id="h-staff">—</span><small>명</small></div><div class="s" id="h-staff-s"></div></div>
+      <div class="stat"><div class="l">예상 매출</div><div class="n">약 <span id="h-amt">—</span><small>만원</small></div><div class="s" id="h-net"></div></div>
     </div>
-    <div class="split" id="h-split"></div>
+    <div class="why" id="h-why"></div>
+    <p class="hint">출항 예약 인원을 보고 계산한 짐작이에요. 예약이 바뀌거나 날씨로 취소되면 달라져요.</p>
   </section>
 
   <section class="wd-card">
-    <h2 class="wd-h">앞으로 7일 예상 작업량</h2>
-    <p class="wd-cap">출항 예약 인원으로 계산한 어종별 kg이에요. 가는 선은 예상 범위예요. 막대를 누르면 위에서 그날을 자세히 봐요.</p>
-    <div class="legend"><span><i class="dot" style="background:var(--c-domi)"></i>참돔</span><span><i class="dot" style="background:var(--c-bang)"></i>방어</span><span><i class="dot" style="background:var(--c-etc)"></i>기타</span></div>
-    <div class="chart" id="c-fc"></div>
+    <h2 class="wd-h">이번 주 일정</h2>
+    <p class="wd-cap">날짜를 누르면 위에서 자세히 보여 드려요.</p>
+    <div class="list" id="week"></div>
   </section>
 
   <section class="wd-card">
-    <h2 class="wd-h">실적</h2>
+    <h2 class="wd-h" id="m-title">이번 달 성적</h2>
     <p class="wd-cap" id="perf-cap"></p>
     <div class="grid" id="kpi"></div>
-    <div style="height:18px"></div>
-    <div class="seg" id="seg-daily"><button type="button" data-k="kg" aria-pressed="true">작업량(kg)</button><button type="button" data-k="amount" aria-pressed="false">매출(원)</button></div>
-    <div class="legend" id="lg-daily"><span><i class="dot" style="background:var(--c-domi)"></i>참돔</span><span><i class="dot" style="background:var(--c-bang)"></i>방어</span><span><i class="dot" style="background:var(--c-etc)"></i>기타</span></div>
+    <p class="sub-h">최근 30일 하루 작업량(kg)</p>
     <div class="chart" id="c-daily"></div>
-    <div style="height:18px"></div>
+    <p class="sub-h">월별 정리</p>
     <table class="t" id="monthly"></table>
   </section>
 
   <section class="wd-card">
-    <h2 class="wd-h">요일별로 보면</h2>
-    <p class="wd-cap">기록이 있는 기간의 요일별 하루 평균이에요(작업이 없던 날은 0으로 셌어요).</p>
+    <h2 class="wd-h">이런 날 바빠요</h2>
+    <p class="wd-cap">지금까지 기록을 요일·물때·어종별로 나눠 본 거예요.</p>
+    <p class="insight" id="i-wd"></p>
     <div class="chart" id="c-wd"></div>
-  </section>
-
-  <section class="wd-card">
-    <h2 class="wd-h">물때별로 보면</h2>
-    <p class="wd-cap">물때별 하루 평균 작업량이에요. 아래 숫자는 해당 물때였던 날 수라서, 날이 적은 물때는 참고만 하세요.</p>
+    <p class="insight" id="i-tide" style="margin-top:26px"></p>
     <div class="chart" id="c-tide"></div>
-  </section>
-
-  <section class="wd-card">
-    <h2 class="wd-h">어종 흐름</h2>
-    <p class="wd-cap">주마다 어떤 어종을 얼마나 손질했는지예요. 시즌이 바뀌는 걸 볼 수 있어요.</p>
+    <p class="insight" id="i-sp" style="margin-top:26px"></p>
     <div class="legend"><span><i class="dot" style="background:var(--c-domi)"></i>참돔</span><span><i class="dot" style="background:var(--c-bang)"></i>방어</span><span><i class="dot" style="background:var(--c-etc)"></i>기타</span></div>
     <div class="chart" id="c-sp"></div>
   </section>
 
   <details class="note">
-    <summary>예측은 이렇게 계산해요</summary>
+    <summary>숫자는 이렇게 계산해요</summary>
     <ul id="method"></ul>
   </details>
 </main>
@@ -168,20 +184,26 @@ table.t td:first-child { font-weight: 600; }
 <script>
 const G = ['참돔', '방어', '기타'];
 const COL = { '참돔': 'var(--c-domi)', '방어': 'var(--c-bang)', '기타': 'var(--c-etc)' };
-const fmt = d3.format(','), won = (v) => fmt(Math.round(v / 100) * 100);
+const fmt = d3.format(',');
+const man = (v) => fmt(Math.round(v / 10000));            // 만원 단위
 const $ = (id) => document.getElementById(id);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
-let S = null, sel = null, dailyKey = 'kg';
-const md = (d) => { const [y, m, dd] = d.split('-'); return `${+m}/${+dd}`; };
+const md = (d) => { const [, m, dd] = d.split('-'); return `${+m}/${+dd}`; };
+const WDN = { '월': '월요일', '화': '화요일', '수': '수요일', '목': '목요일', '금': '금요일', '토': '토요일', '일': '일요일' };
+let S = null, sel = null;
+
+function kstToday() { const k = new Date(Date.now() + 9 * 3600e3); return { date: k.toISOString().slice(0, 10), hour: k.getUTCHours() }; }
+function dayWord(d) {
+  const t = kstToday().date, tm = new Date(Date.parse(t) + 86400e3).toISOString().slice(0, 10);
+  return d === t ? '오늘' : d === tm ? '내일' : '';
+}
 
 async function load() {
   try {
     S = await (await fetch('summary.json?t=' + Date.now())).json();
     if (!sel || !S.forecast.some((f) => f.date === sel)) {
-      const kst = new Date(Date.now() + 9 * 3600e3);
-      const today = kst.toISOString().slice(0, 10);
-      // 오후(14시 이후)에는 내일을 먼저 보여 준다
-      const pref = kst.getUTCHours() >= 14 ? S.forecast.find((f) => f.date > today) : S.forecast.find((f) => f.date >= today);
+      const k = kstToday();
+      const pref = k.hour >= 14 ? S.forecast.find((f) => f.date > k.date) : S.forecast.find((f) => f.date >= k.date);
       sel = (pref || S.forecast[0] || {}).date;
     }
     render();
@@ -189,139 +211,128 @@ async function load() {
 }
 
 function render() {
-  $('fresh').textContent = `작업 기록 ${md(S.record_range[0])} ~ ${md(S.record_range[1])} (${S.records}건) · 계산 ${S.generated_at.slice(5, 16).replace('T', ' ').replace('-', '/')}`;
-  renderTabs(); renderHero(); chartForecast(); renderPerf(); chartDaily(); chartBars('c-wd', S.pattern.weekday, 'avg_amount', (v) => fmt(Math.round(v / 1000)) + '천', (d) => `${d.key}요일 · 평균 매출 ${fmt(d.avg_amount)}원 · 평균 ${d.avg_kg}kg (${d.days}일 중 작업 ${d.work_days}일)`, (d) => `${d.days}일`);
-  chartBars('c-tide', S.pattern.tide, 'avg_kg', (v) => Math.round(v) + '', (d) => `${d.key} · 평균 ${d.avg_kg}kg · 평균 매출 ${fmt(d.avg_amount)}원 (${d.days}일)`, (d) => `${d.days}일`, sel && (S.forecast.find((f) => f.date === sel) || {}).tide);
-  chartSpecies(); renderMethod();
-}
-
-function renderTabs() {
-  const box = $('tabs'); box.replaceChildren();
-  S.forecast.forEach((f) => {
-    const b = el('button', 'wd-chip'); b.type = 'button';
-    b.append(el('span', 'd', `${md(f.date)}(${f.wd})`), el('span', 'p', `${Math.round(f.total_kg)}kg · ${f.tide}`));
-    b.setAttribute('aria-pressed', f.date === sel ? 'true' : 'false');
-    b.addEventListener('click', () => { sel = f.date; render(); });
-    box.append(b);
-  });
+  $('fresh').textContent = `작업 기록 ${S.records}건(${md(S.record_range[0])}~${md(S.record_range[1])}) · ${S.generated_at.slice(5, 10).replace('-', '/')} ${S.generated_at.slice(11, 16)} 계산`;
+  renderHero(); renderWeek(); renderPerf(); renderPatterns(); renderMethod();
 }
 
 function renderHero() {
   const f = S.forecast.find((x) => x.date === sel);
-  if (!f) { $('h-day').textContent = '예측할 날짜가 없어요'; return; }
-  $('h-day').textContent = `${md(f.date)}(${f.wd}) · ${f.tide}`;
-  $('h-kg').textContent = fmt(Math.round(f.total_kg));
-  $('h-range').textContent = `예상 범위 ${Math.round(f.range_kg[0])} ~ ${Math.round(f.range_kg[1])} kg` + (f.weather_cancel_boats ? ` · 기상 취소 ${f.weather_cancel_boats}척 반영` : '');
+  if (!f) { $('h-sentence').textContent = '예측할 날짜가 없어요.'; return; }
+  const w = dayWord(f.date);
+  $('h-day').textContent = `${w ? w + ' · ' : ''}${md(f.date)} ${WDN[f.wd]} · ${f.tide}`;
+  const kg = Math.round(f.total_kg / 5) * 5;
+  $('title').textContent = `${w || md(f.date)} 작업량 미리 보기`;
+  $('h-sentence').innerHTML = kg > 0
+    ? `${w || md(f.date)}은 생선이 <em>약 ${fmt(kg)}kg</em> 들어올 것 같아요.<br><em>${f.staff}명</em>이면 충분하고, 매출은 <em>약 ${man(f.amount)}만원</em>이에요.`
+    : `${w || md(f.date)}은 작업이 거의 없을 것 같아요.`;
+  $('h-kg').textContent = fmt(kg);
   $('h-staff').textContent = f.staff;
-  $('h-staff-s').textContent = f.staff_over_max ? `지금까지 최대 ${S.max_staff_seen}명 · 1인 ${Math.round(f.total_kg / S.max_staff_seen)}kg` : `1인 하루 약 ${Math.round(S.capacity_kg_per_person)}kg 기준`;
+  $('h-staff-s').textContent = f.staff_over_max ? `지금까지 최대 ${S.max_staff_seen}명이었어요` : `1명이 하루 약 ${Math.round(S.capacity_kg_per_person)}kg 처리`;
   $('s-staff').classList.toggle('warn', !!f.staff_over_max);
-  $('h-amt').textContent = won(f.amount);
-  $('h-amt-s').textContent = `참돔 ${fmt(S.price['참돔'])}원·방어 ${fmt(S.price['방어'])}원/kg`;
-  $('h-net').textContent = won(f.net_per_person);
-  const sp = $('h-split'); sp.replaceChildren();
-  G.forEach((g) => {
-    if (!f.booked[g] && !f.kg[g]) return;
-    const p = el('span', 'pill'); const d = el('i', 'dot'); d.style.background = COL[g];
-    p.append(d, document.createTextNode(`${g} 예약 ${f.booked[g]}명(${f.boats[g]}척) → ${Math.round(f.kg[g])}kg`));
-    sp.append(p);
+  $('h-amt').textContent = man(f.amount);
+  $('h-net').textContent = f.staff >= 2 ? `1명당 약 ${man(f.net_per_person)}만원` : '';
+  const parts = [];
+  if (f.booked['참돔']) parts.push(`참돔 배 예약 <b>${f.booked['참돔']}명</b> → 약 ${Math.round(f.kg['참돔'])}kg`);
+  if (f.booked['방어']) parts.push(`방어 배 예약 <b>${f.booked['방어']}명</b> → 약 ${Math.round(f.kg['방어'])}kg`);
+  let why = parts.length ? '왜 이렇게 나왔냐면: ' + parts.join(', ') : '이날은 참돔·방어 배 예약이 없어요.';
+  why += `<br>적게 오면 ${Math.round(f.range_kg[0])}kg, 많이 오면 ${Math.round(f.range_kg[1])}kg까지 볼 수 있어요.`;
+  if (f.weather_cancel_boats) why += `<br>기상 취소된 배 ${f.weather_cancel_boats}척은 빼고 계산했어요.`;
+  $('h-why').innerHTML = why;
+}
+
+function renderWeek() {
+  const box = $('week'); box.replaceChildren();
+  const max = d3.max(S.forecast, (f) => f.range_kg[1]) || 1;
+  const busiest = d3.greatest(S.forecast, (f) => f.total_kg);
+  S.forecast.forEach((f) => {
+    const r = el('div', 'row' + (f.date === sel ? ' on' : ''));
+    const w = dayWord(f.date);
+    const d = el('div', 'dte', `${md(f.date)}(${f.wd})`); d.append(el('small', '', (w ? w + ' · ' : '') + f.tide));
+    const mid = el('div'); const bar = el('div', 'bar'); const i = el('i'); i.style.width = Math.max(2, f.total_kg / max * 100) + '%'; bar.append(i);
+    const k = el('div', 'kg'); k.innerHTML = `약 <b>${fmt(Math.round(f.total_kg / 5) * 5)}kg</b>`;
+    if (busiest && f.date === busiest.date && f.total_kg > 0) k.append(el('span', 'tag', '가장 바쁨'));
+    mid.append(bar, k);
+    const rt = el('div', 'rt'); const b = el('b', '', `${f.staff}명`); rt.append(b, el('small', '', `약 ${man(f.amount)}만원`));
+    r.append(d, mid, rt);
+    r.addEventListener('click', () => { sel = f.date; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    box.append(r);
   });
 }
 
-function tipHelper(box) {
-  const tip = el('div', 'tip'); tip.hidden = true; box.append(tip);
-  return {
-    show(ev, text) { tip.hidden = false; tip.textContent = text; const [x, y] = d3.pointer(ev, box);
-      tip.style.left = Math.max(0, Math.min(x + 12, box.clientWidth - tip.offsetWidth - 4)) + 'px'; tip.style.top = (y + 14) + 'px'; },
-    hide() { tip.hidden = true; },
-  };
-}
-
-function stacked(boxId, rows, keyX, getVals, opts = {}) {
+function bars(boxId, rows, getV, label, top, tip, color, h = 170) {
   const box = $(boxId); box.replaceChildren();
-  if (!rows.length) { box.append(el('p', 'wd-cap', '데이터가 아직 없어요.')); return; }
-  const W = box.clientWidth || 600, H = opts.h || 200, m = { t: 18, r: 4, b: 34, l: 40 };
-  const svg = d3.select(box).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
-  const x = d3.scaleBand().domain(rows.map(keyX)).range([m.l, W - m.r]).padding(0.28);
-  const maxV = d3.max(rows, (r) => Math.max(d3.sum(G, (g) => getVals(r)[g] || 0), opts.hi ? opts.hi(r) : 0)) || 1;
-  const y = d3.scaleLinear().domain([0, maxV]).nice(4).range([H - m.b, m.t]);
-  const gy = svg.append('g').attr('class', 'grid');
-  y.ticks(4).forEach((t) => { gy.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t));
-    svg.append('text').attr('x', m.l - 6).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(opts.yfmt ? opts.yfmt(t) : fmt(t)); });
-  const tip = tipHelper(box);
-  rows.forEach((r) => {
-    const k = keyX(r), v = getVals(r); let acc = 0;
-    if (opts.selected && opts.selected(r)) svg.append('rect').attr('class', 'sel').attr('x', x(k) - 4).attr('width', x.bandwidth() + 8).attr('y', m.t - 14).attr('height', H - m.b - m.t + 14).attr('rx', 8);
-    G.forEach((g, gi) => {
-      const val = v[g] || 0; if (val <= 0) return;
-      const y0 = y(acc), y1 = y(acc + val); acc += val;
-      svg.append('rect').attr('x', x(k)).attr('width', x.bandwidth()).attr('y', y1).attr('height', Math.max(1, y0 - y1)).attr('rx', 3).style('fill', COL[g]);
-    });
-    if (opts.lo && opts.hi) {
-      const cx = x(k) + x.bandwidth() / 2;
-      svg.append('line').attr('x1', cx).attr('x2', cx).attr('y1', y(opts.lo(r))).attr('y2', y(opts.hi(r))).style('stroke', 'var(--t-ink3)').style('stroke-width', 1.5);
-    }
-    if (opts.top) svg.append('text').attr('class', 'val').attr('x', x(k) + x.bandwidth() / 2).attr('y', y(acc) - 5).attr('text-anchor', 'middle').text(opts.top(r, acc));
-    svg.append('text').attr('x', x(k) + x.bandwidth() / 2).attr('y', H - m.b + 15).attr('text-anchor', 'middle').text(opts.xlab ? opts.xlab(r) : k);
-    if (opts.xlab2) svg.append('text').attr('x', x(k) + x.bandwidth() / 2).attr('y', H - m.b + 29).attr('text-anchor', 'middle').text(opts.xlab2(r));
-    svg.append('rect').attr('x', x(k) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', m.t - 14).attr('height', H - m.b - m.t + 14).style('fill', 'transparent')
-      .style('cursor', opts.onClick ? 'pointer' : 'default')
-      .on('pointermove', (ev) => tip.show(ev, opts.tip(r))).on('pointerleave', () => tip.hide())
-      .on('click', () => opts.onClick && opts.onClick(r));
-  });
-}
-
-function chartForecast() {
-  stacked('c-fc', S.forecast, (f) => f.date, (f) => f.kg, {
-    h: 220, lo: (f) => f.range_kg[0], hi: (f) => f.range_kg[1], top: (f, s) => Math.round(s),
-    xlab: (f) => `${md(f.date)}`, xlab2: (f) => `${f.wd}·${f.tide}`, selected: (f) => f.date === sel,
-    tip: (f) => `${md(f.date)}(${f.wd}) ${f.tide} · ${Math.round(f.total_kg)}kg (${Math.round(f.range_kg[0])}~${Math.round(f.range_kg[1])}) · ${f.staff}명 · 매출 ${won(f.amount)}원`,
-    onClick: (f) => { sel = f.date; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+  if (!rows.length) return;
+  const W = box.clientWidth || 600, m = { t: 20, r: 2, b: 24, l: 2 };
+  const svg = d3.select(box).append('svg').attr('viewBox', `0 0 ${W} ${h}`).attr('height', h);
+  const x = d3.scaleBand().domain(rows.map((_, i) => i)).range([m.l, W - m.r]).padding(0.25);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, getV) || 1]).range([h - m.b, m.t]);
+  const tp = el('div', 'tip'); tp.hidden = true; box.append(tp);
+  rows.forEach((r, i) => {
+    const v = getV(r);
+    svg.append('rect').attr('x', x(i)).attr('width', x.bandwidth()).attr('y', y(v)).attr('height', Math.max(1, y(0) - y(v))).attr('rx', 4).style('fill', typeof color === 'function' ? color(r) : color);
+    if (top) svg.append('text').attr('class', 'val').attr('x', x(i) + x.bandwidth() / 2).attr('y', y(v) - 5).attr('text-anchor', 'middle').text(top(r));
+    const lb = label(r, i); if (lb) svg.append('text').attr('x', x(i) + x.bandwidth() / 2).attr('y', h - 6).attr('text-anchor', 'middle').text(lb);
+    svg.append('rect').attr('x', x(i) - 2).attr('width', x.bandwidth() + 4).attr('y', 0).attr('height', h).style('fill', 'transparent')
+      .on('pointermove', (ev) => { tp.hidden = false; tp.textContent = tip(r); const [px, py] = d3.pointer(ev, box);
+        tp.style.left = Math.max(0, Math.min(px + 12, box.clientWidth - tp.offsetWidth - 4)) + 'px'; tp.style.top = (py + 14) + 'px'; })
+      .on('pointerleave', () => { tp.hidden = true; });
   });
 }
 
 function renderPerf() {
-  const kst = new Date(Date.now() + 9 * 3600e3); const ym = kst.toISOString().slice(0, 7);
+  const ym = kstToday().date.slice(0, 7);
   const m = S.monthly.find((x) => x.month === ym) || S.monthly[S.monthly.length - 1];
-  $('perf-cap').textContent = `${+m.month.slice(5)}월 실적과 최근 30일 일별 작업이에요.`;
+  const mm = +m.month.slice(5);
+  $('m-title').textContent = `${mm}월 성적`;
+  $('perf-cap').textContent = `${mm}월에 지금까지 ${m.work_days}일 작업했어요.`;
   const box = $('kpi'); box.replaceChildren();
   const add = (l, v, u, s) => { const c = el('div', 'stat'); const n = el('div', 'n', v); n.append(el('small', '', u)); c.append(el('div', 'l', l), n); if (s) c.append(el('div', 's', s)); box.append(c); };
-  add(`${+m.month.slice(5)}월 매출`, fmt(m.amount), '원', `작업 ${m.work_days}일 · ${m.jobs}건`);
-  add(`${+m.month.slice(5)}월 1인 몫 합계`, fmt(m.net), '원', '시트의 개인 순수익 합');
-  add(`${+m.month.slice(5)}월 작업량`, fmt(Math.round(m.kg)), 'kg', `하루 평균 ${m.work_days ? Math.round(m.kg / m.work_days) : 0}kg`);
-  const t = $('monthly'); t.replaceChildren();
-  const hr = t.insertRow(); ['월', '작업일', '작업량', '매출', '1인 몫'].forEach((h, i) => { const th = el('th', i === 1 ? 'hide-m' : '', h); hr.append(th); });
-  const row = (vals, bold) => { const r = t.insertRow(); vals.forEach((v, i) => { const c = r.insertCell(); c.textContent = v; if (i === 1) c.className = 'hide-m'; if (bold) c.style.fontWeight = 700; }); };
-  [...S.monthly].reverse().forEach((x) => row([`${+x.month.slice(5)}월`, `${x.work_days}일`, `${fmt(Math.round(x.kg))}kg`, `${fmt(x.amount)}원`, `${fmt(x.net)}원`]));
-  row(['누적', '', `${fmt(Math.round(S.totals.kg))}kg`, `${fmt(S.totals.amount)}원`, `${fmt(S.totals.net)}원`], true);
-}
-
-function chartDaily() {
+  add('매출', man(m.amount), '만원', `${fmt(m.amount)}원`);
+  add('1명이 받은 돈', man(m.net), '만원', `${fmt(m.net)}원`);
+  add('손질한 생선', fmt(Math.round(m.kg)), 'kg', `작업한 날 평균 ${m.work_days ? Math.round(m.kg / m.work_days) : 0}kg`);
   const rows = S.daily.slice(-30);
-  const isAmt = dailyKey === 'amount';
-  $('lg-daily').style.visibility = isAmt ? 'hidden' : 'visible';
-  stacked('c-daily', rows, (d) => d.date, (d) => isAmt ? { '방어': d.amount } : d.kg, {
-    h: 200, yfmt: isAmt ? (v) => (v / 10000) + '만' : null,
-    xlab: (d) => { const i = rows.indexOf(d), step = (($('c-daily').clientWidth || 600) < 500) ? 7 : 5; return (i % step === 0) ? md(d.date) : ''; },
-    tip: (d) => `${md(d.date)}(${d.wd}) ${d.tide} · ${d.total_kg}kg · 매출 ${fmt(d.amount)}원${d.staff ? ' · ' + d.staff + '명' : ''}`,
-  });
-}
-document.querySelectorAll('#seg-daily button').forEach((b) => b.addEventListener('click', () => {
-  dailyKey = b.dataset.k; document.querySelectorAll('#seg-daily button').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); chartDaily();
-}));
-
-function chartBars(boxId, rows, key, valFmt, tipText, sub, highlight) {
-  const narrow = ($(boxId).clientWidth || 600) < 500 && rows.length > 8;
-  stacked(boxId, rows, (r) => r.key, (r) => ({ '방어': r[key] }), {
-    h: 190, yfmt: key === 'avg_amount' ? (v) => (v / 10000) + '만' : null, top: narrow ? null : (r) => valFmt(r[key]),
-    xlab: (r) => narrow ? r.key.replace('조금', '조').replace('물', '') : r.key, xlab2: narrow ? null : sub,
-    tip: tipText, selected: highlight ? (r) => r.key === highlight : null,
-  });
+  const step = ($('c-daily').clientWidth || 600) < 500 ? 7 : 5;
+  bars('c-daily', rows, (d) => d.total_kg, (d, i) => i % step === 0 ? md(d.date) : '', null,
+    (d) => `${md(d.date)}(${d.wd}) ${d.tide} · ${d.total_kg}kg · ${fmt(d.amount)}원`, 'var(--t-blue)');
+  const t = $('monthly'); t.replaceChildren();
+  const hr = t.insertRow(); ['', '손질량', '매출', '1명이 받은 돈'].forEach((h) => hr.append(el('th', '', h)));
+  const row = (vals, bold) => { const r = t.insertRow(); vals.forEach((v) => { const c = r.insertCell(); c.textContent = v; if (bold) c.style.fontWeight = 700; }); };
+  [...S.monthly].reverse().forEach((x) => row([`${+x.month.slice(5)}월`, `${fmt(Math.round(x.kg))}kg`, `${fmt(x.amount)}원`, `${fmt(x.net)}원`]));
+  row(['합계', `${fmt(Math.round(S.totals.kg))}kg`, `${fmt(S.totals.amount)}원`, `${fmt(S.totals.net)}원`], true);
 }
 
-function chartSpecies() {
-  stacked('c-sp', S.pattern.species_weekly, (w) => w.week, (w) => w, {
-    h: 200, top: (w, s) => Math.round(s), xlab: (w) => md(w.week) + '~',
-    tip: (w) => `${md(w.week)} 주 · 참돔 ${Math.round(w['참돔'])}kg · 방어 ${Math.round(w['방어'])}kg · 기타 ${Math.round(w['기타'])}kg`,
+function renderPatterns() {
+  const wd = S.pattern.weekday;
+  const hi = d3.greatest(wd, (x) => x.avg_amount), lo = d3.least(wd, (x) => x.avg_amount);
+  $('i-wd').innerHTML = `<em>${WDN[hi.key]}</em>이 가장 바쁘고(평균 약 ${man(hi.avg_amount)}만원), <em>${WDN[lo.key]}</em>이 가장 한가해요(평균 약 ${man(lo.avg_amount)}만원).`;
+  bars('c-wd', wd, (x) => x.avg_amount, (x) => x.key, (x) => man(x.avg_amount) + '만',
+    (x) => `${WDN[x.key]} 하루 평균 매출 ${fmt(x.avg_amount)}원 · ${x.avg_kg}kg (${x.days}번 중 ${x.work_days}번 작업)`,
+    (x) => (x.key === hi.key ? 'var(--t-blue)' : 'var(--c-etc)'));
+
+  const td = S.pattern.tide.filter((x) => x.days >= 2);
+  const top2 = [...td].sort((a, b) => b.avg_kg - a.avg_kg).slice(0, 2).map((x) => x.key);
+  const narrow = ($('c-tide').clientWidth || 600) < 500;
+  $('i-tide').innerHTML = top2.length ? `물때로 보면 <em>${top2.join('·')}</em>에 많았어요. 아직 기록이 적어서 참고만 하세요.` : '물때별로 보기엔 아직 기록이 적어요.';
+  bars('c-tide', S.pattern.tide, (x) => x.avg_kg, (x) => narrow ? x.key.replace('조금', '조').replace('물', '') : x.key, null,
+    (x) => `${x.key} 하루 평균 ${x.avg_kg}kg · 매출 ${fmt(x.avg_amount)}원 (${x.days}일)`,
+    (x) => (top2.includes(x.key) ? 'var(--t-blue)' : 'var(--c-etc)'));
+
+  const sp = S.pattern.species_weekly;
+  // 최근 2주와 그 이전 기간의 방어 비중 비교
+  const share = (ws) => { const b = d3.sum(ws, (w) => w['방어']), c = d3.sum(ws, (w) => w['참돔']); return b / ((b + c) || 1); };
+  const shareNow = share(sp.slice(-2)), sharePrev = share(sp.slice(0, -2));
+  $('i-sp').innerHTML = shareNow > sharePrev + 0.05 ? `요즘은 <em>방어</em>가 늘고 있어요(방어 비중 ${Math.round(sharePrev * 100)}% → 최근 2주 ${Math.round(shareNow * 100)}%).`
+    : shareNow < sharePrev - 0.05 ? `요즘은 <em>참돔</em>이 늘고 있어요(참돔 비중 ${Math.round((1 - sharePrev) * 100)}% → 최근 2주 ${Math.round((1 - shareNow) * 100)}%).`
+    : `참돔과 방어 비중이 크게 변하지 않았어요(최근 2주 방어 ${Math.round(shareNow * 100)}%).`;
+  const box = $('c-sp'); box.replaceChildren();
+  const W = box.clientWidth || 600, h = 180, m = { t: 20, b: 24 };
+  const svg = d3.select(box).append('svg').attr('viewBox', `0 0 ${W} ${h}`).attr('height', h);
+  const x = d3.scaleBand().domain(sp.map((w) => w.week)).range([0, W]).padding(0.25);
+  const y = d3.scaleLinear().domain([0, d3.max(sp, (w) => w['참돔'] + w['방어'] + w['기타']) || 1]).range([h - m.b, m.t]);
+  sp.forEach((w) => { let acc = 0;
+    G.forEach((g) => { const v = w[g]; if (!v) return; svg.append('rect').attr('x', x(w.week)).attr('width', x.bandwidth()).attr('y', y(acc + v)).attr('height', Math.max(1, y(acc) - y(acc + v))).attr('rx', 3).style('fill', COL[g]); acc += v; });
+    svg.append('text').attr('class', 'val').attr('x', x(w.week) + x.bandwidth() / 2).attr('y', y(acc) - 5).attr('text-anchor', 'middle').text(Math.round(acc) + 'kg');
+    svg.append('text').attr('x', x(w.week) + x.bandwidth() / 2).attr('y', h - 6).attr('text-anchor', 'middle').text(md(w.week) + '주');
   });
 }
 
@@ -329,12 +340,11 @@ function renderMethod() {
   const ul = $('method'); ul.replaceChildren();
   const r = S.ratio_kg_per_booked, n = S.ratio_days;
   [
-    `예약 1명당 작업량: 참돔 ${r['참돔'] ?? '—'}kg, 방어 ${r['방어'] ?? '—'}kg. 출항 예약 인원과 실제 작업 기록이 둘 다 있는 날(${n['참돔'] || 0}일)로 계산했어요. 예약 이력은 12/2부터 쌓고 있어서 처음엔 오차가 크고, 날이 쌓일수록 자동으로 정확해져요.`,
-    `예상 범위는 그 비율이 가장 낮았던 날과 높았던 날로 계산한 값이에요.`,
-    `권장 인원은 바쁜 날(100kg 이상)에 1인이 실제로 처리한 양의 중앙값(약 ${Math.round(S.capacity_kg_per_person)}kg)으로 나눠 올림한 값이에요.`,
-    `매출은 최근 단가(참돔 ${fmt(S.price['참돔'])}원, 방어 ${fmt(S.price['방어'])}원/kg)로, 1인 몫은 시트 규칙(2명 이상이면 매출 ÷ (인원+1))으로 계산했어요.`,
-    `실적은 구글 시트 '낚시배 생선손질 서비스' 탭 기록이에요. 물때는 음력으로 계산했고 선상24 표기와 같아요.`,
-    `기상 취소된 배의 예약은 예측에서 빠져요.`,
+    `들어올 생선 = 출항 예약 인원 × 예약 1명당 생선 양. 지금까지 기록으로 보면 예약 1명당 참돔은 약 ${r['참돔'] ?? '—'}kg, 방어는 약 ${r['방어'] ?? '—'}kg이 우리에게 들어왔어요.`,
+    `이 비율은 예약 기록과 작업 기록이 둘 다 있는 날(지금 ${n['참돔'] || 0}일)로 계산해요. 매일 아침 자동으로 다시 계산하니까 날이 쌓일수록 정확해져요.`,
+    `필요한 사람 = 들어올 생선 ÷ 1명이 하루 처리하는 양(바쁜 날 기준 약 ${Math.round(S.capacity_kg_per_person)}kg), 올림.`,
+    `매출 = 생선 양 × 단가(참돔 ${fmt(S.price['참돔'])}원, 방어 ${fmt(S.price['방어'])}원/kg). 1명당 = 매출 ÷ (사람 수 + 1), 시트 계산과 같아요.`,
+    `성적과 패턴은 구글 시트 '낚시배 생선손질 서비스' 탭 기록이에요. 작업이 없던 날은 0으로 셌어요.`,
   ].forEach((t) => ul.append(el('li', '', t)));
 }
 

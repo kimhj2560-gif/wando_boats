@@ -540,8 +540,34 @@ def main():
         if r['sailing'] == '예':
             daily[r['date']][0] += 1; daily[r['date']][1] += int(r['booked'] or 0)
     status['daily'] = {k: {'boats': v[0], 'people': v[1]} for k, v in sorted(daily.items())}
+    status['work_sheet'] = sync_work_sheet()
     json.dump(status, open(ROOT / 'status.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(json.dumps(status, ensure_ascii=False, indent=1))
+    if not a.samples:
+        import history, forecast
+        history.save_snapshot(rows, start.isoformat())
+        forecast.main(start)
+
+
+def sync_work_sheet():
+    """config.json 의 work_sheet_csv_url(구글 시트 '웹에 게시' CSV 주소)에서 작업 기록을 받아 work.csv 로 저장."""
+    try:
+        url = json.load(open(ROOT / 'config.json', encoding='utf-8')).get('work_sheet_csv_url', '')
+    except Exception:
+        url = ''
+    if not url:
+        return '시트 주소 없음 (work.csv 그대로 사용)'
+    try:
+        import requests, work
+        r = requests.get(url, timeout=30)
+        r.encoding = 'utf-8'
+        rows = work.parse_sheet_csv(r.text)
+        if len(rows) < 5:
+            return f'시트에서 기록을 거의 못 읽음({len(rows)}건) - work.csv 유지'
+        work.write_work_csv(rows, ROOT / 'work.csv')
+        return f'시트에서 {len(rows)}건 읽음'
+    except Exception as e:  # noqa
+        return f'시트 읽기 실패: {e}'
 
 
 if __name__ == '__main__':

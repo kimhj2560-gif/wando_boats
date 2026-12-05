@@ -29,6 +29,9 @@ html, body { margin: 0; background: var(--t-bg); }
 body { font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
   color: var(--t-ink); letter-spacing: -0.02em; -webkit-font-smoothing: antialiased; }
 .wd { max-width: 880px; margin: 0 auto; padding: 24px 16px calc(40px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; }
+.nav { display: flex; gap: 6px; background: var(--t-card); border-radius: 16px; padding: 4px; }
+.nav a { flex: 1; text-align: center; padding: 10px; border-radius: 12px; font-size: 15px; font-weight: 600; color: var(--t-ink3); text-decoration: none; }
+.nav a[aria-current="page"] { background: var(--t-blue-soft); color: var(--t-blue-ink); }
 .wd-top { padding: 4px 6px 8px; }
 .wd-eyebrow { font-size: 14px; font-weight: 600; color: var(--t-blue); margin: 0; }
 .wd-title { font-size: 26px; line-height: 1.35; font-weight: 700; margin: 6px 0 0; }
@@ -165,6 +168,7 @@ body { font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSy
 </head>
 <body>
 <main class="wd">
+  <nav class="nav"><a href="./" aria-current="page">출항 현황</a><a href="work.html">작업·매출</a></nav>
   <header class="wd-top">
     <p class="wd-eyebrow">완도 낚시배 출항 현황</p>
     <h1 class="wd-title">날짜를 고르면<br>그날 나가는 배를 보여드려요</h1>

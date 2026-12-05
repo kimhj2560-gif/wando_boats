@@ -72,6 +72,9 @@ def main():
                       'failed': [u for u, v in results.items() if not v], 'problems': problems}
     json.dump(st, open(st_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(json.dumps(st['external'], ensure_ascii=False, indent=1))
+    import history, forecast
+    history.save_snapshot(out, now.date().isoformat())
+    forecast.main(now.date())
     ok = sum(1 for v in results.values() if v)
     sys.exit(0 if ok else 1)
 

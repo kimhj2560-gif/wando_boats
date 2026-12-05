@@ -36,6 +36,29 @@ def main_species(text):
     return best[1] if best else None
 
 
+WEATHER = ('기상악화', '기상불량', '기상', '풍랑', '주의보', '태풍', '결항', '출항불가', '출조불가', '출항 불가', '출조 불가')
+# 공지 글은 "기상악화 시 취소될 수 있습니다" 같은 안내문이 흔해서, 확정 표현만 본다.
+STRONG_NOTICE = ('취소합니다', '취소 합니다', '취소되었습니다', '취소 되었습니다', '출항불가입니다', '출조불가입니다',
+                 '출항 불가입니다', '출조 불가입니다', '결항합니다', '결항입니다', '휴항합니다')
+
+
+def cancel_reason(status_text, notice_text=''):
+    """예약칸(상태) 글자와 공지 글에서 출항 취소 사유를 찾는다. 없으면 None."""
+    t = status_text or ''
+    if any(k in t for k in WEATHER):
+        return '기상 취소'
+    if '점검' in t:
+        return '점검'
+    if '취소' in t:
+        return '출항 취소'
+    if any(k in t for k in ('휴무', '휴항', '휴업')):
+        return '휴무'
+    n = notice_text or ''
+    if any(k in n for k in STRONG_NOTICE):
+        return '기상 취소' if any(k in n for k in WEATHER) else '출항 취소'
+    return None
+
+
 def norm(s):
     s = re.sub(r'\(.*?\)', '', s or '')
     s = s.replace('협력선박', '')
@@ -107,8 +130,10 @@ def parse_sunsang24(html):
             rec = {'target': fish, 'note': rtext[:60], 'no_trip': False, 'booked': None, 'capacity': None}
             m_bk = re.search(r'예약\s*/\s*(\d+)\s*명', rtext)
             m_first = re.search(r'(\d+)\s*명', rtext)
-            if any(k in rtext for k in ('점검', '휴무', '휴항', '출항취소', '취소')) and not m_bk:
-                rec.update(no_trip=True, note=('점검' if '점검' in rtext else ('취소' if '취소' in rtext else '휴무')))
+            notice = unit.select_one('.notice, #notice, li.notice')
+            why = cancel_reason(stext + ' ' + rtext, notice.get_text(' ', strip=True) if notice else '')
+            if why:
+                rec.update(no_trip=True, note=why, booked=int(m_bk.group(1)) if m_bk else None)
             elif '마감' in stext and m_bk:
                 rec.update(booked=int(m_bk.group(1)), capacity=int(m_first.group(1)) if m_first else int(m_bk.group(1)))
                 if rec['capacity'] < rec['booked']:
@@ -150,7 +175,11 @@ def parse_thefishing(html):
                     booked += sum(ints(val, r'님\s*\((\d+)\)'))
             img = tds[2].find('img', src=re.compile(r'r_x_\d+'))
             remaining = int(re.search(r'r_x_(\d+)', img['src']).group(1)) if img else None
-            rtext = tds[2].get_text(' ', strip=True)
+            rtext = tds[2].get_text(' ', strip=True) + ' ' + ' '.join(i.get('alt', '') for i in tds[2].find_all('img'))
+            notice = ' '.join(c.get_text(' ', strip=True) for row in tds[1].select('tr')
+                              for c in row.find_all('td', recursive=False)[1:2]
+                              if row.find('td') and row.find('td').get_text(strip=True) == '공지')
+            why = None if img else cancel_reason(rtext, notice)
             if remaining is None:
                 m = re.search(r'(\d+)\s*명', rtext)
                 if m:
@@ -159,8 +188,8 @@ def parse_thefishing(html):
                     remaining = 0
             rec = {'target': kind, 'note': '', 'no_trip': False, 'booked': booked,
                    'capacity': (booked + remaining) if remaining is not None else None}
-            if remaining is None and any(k in rtext for k in ('휴무', '휴항', '점검', '취소')):
-                rec.update(no_trip=True, booked=None, note=rtext[:40])
+            if why:
+                rec.update(no_trip=True, note=why)
             out[(name, ds)] = rec
     return out
 
@@ -188,8 +217,9 @@ def parse_clubsea(html):
         ntext = notice.get_text(' ', strip=True).replace('공지', '', 1).strip() if notice else ''
         rec = {'target': ntext[:40], 'note': ltext, 'no_trip': False, 'booked': booked, 'capacity': None}
         m = re.search(r'(\d+)\s*명', ltext)
-        if '취소' in ltext:
-            rec.update(no_trip=True, booked=None, note='취소')
+        why = cancel_reason(ltext, ntext)
+        if why:
+            rec.update(no_trip=True, note=why)
         elif m:
             rec['capacity'] = booked + int(m.group(1))
         elif '완료' in ltext or '마감' in ltext:
@@ -214,12 +244,13 @@ def parse_wandosun(html):
             rtext = tds[2].get_text(' ', strip=True)
             m = re.search(r'(\d+)\s*명', rtext)
             rec = {'target': mid[:60], 'note': rtext, 'no_trip': False, 'booked': booked, 'capacity': None}
-            if m:
+            why = cancel_reason(rtext, mid)
+            if why:
+                rec.update(no_trip=True, note=why)
+            elif m:
                 rec['capacity'] = booked + int(m.group(1))
             elif '마감' in rtext:
                 rec['capacity'] = max([booked] + seats)
-            elif any(k in rtext for k in ('휴무', '휴항', '점검', '취소')):
-                rec.update(no_trip=True, booked=None)
             out[(name, ds)] = rec
     return out
 
@@ -239,7 +270,11 @@ def parse_skfish(html, year, month):
         listed = sum(ints(names, r'\((\d+)\)'))
         cnt = ints(tds[3].get_text(' ', strip=True), r'(\d+)')
         booked = cnt[0] if cnt else listed
-        out[('완도서경낚시', ds)] = {'target': names[:60], 'note': '', 'no_trip': False, 'booked': booked, 'capacity': None}
+        rec = {'target': names[:60], 'note': '', 'no_trip': False, 'booked': booked, 'capacity': None}
+        why = cancel_reason(tds[4].get_text(' ', strip=True), names)
+        if why:
+            rec.update(no_trip=True, note=why)
+        out[('완도서경낚시', ds)] = rec
     return out
 
 
@@ -252,8 +287,9 @@ def parse_nulbit(html, year, month):
         title = re.sub(r'<.*?>', '', title.group(1)).strip() if title else ''
         bc = re.search(r'예약인원\s*:\s*<b><font color=\w+>(\d+)</b></font>\s*/\s*<b>(\d+)</b>', body)
         rec = {'target': title, 'note': title, 'no_trip': False, 'booked': None, 'capacity': None}
-        if any(k in title for k in ('점검', '휴무', '휴항', '취소')):
-            rec.update(no_trip=True, note=title)
+        why = cancel_reason(title)
+        if why:
+            rec.update(no_trip=True, note=why, booked=int(bc.group(1)) if bc else None)
         elif bc:
             rec.update(booked=int(bc.group(1)), capacity=int(bc.group(2)) or None)
         out[('늘빛호', ds)] = rec
@@ -380,8 +416,13 @@ def build(master, results, dates, checked_at, prev):
             if x.get('no_trip'):
                 r['target'], r['species'] = b['default_target'], b['default_species']
                 nt = x.get('note') or ''
-                lab = '점검' if '점검' in nt else ('출항 취소' if '취소' in nt else ('휴무' if '휴무' in nt or '휴항' in nt else '일정 없음'))
+                lab = cancel_reason(nt) or ('기상 취소' if nt == '기상 취소' else '일정 없음')
+                if nt in ('기상 취소', '출항 취소', '점검', '휴무'):
+                    lab = nt
                 r.update(status=lab, sailing='휴항', note=nt[:60])
+                if x.get('booked') is not None:
+                    r['booked'] = x['booked']
+                    r['capacity'] = '' if x.get('capacity') is None else x['capacity']
                 rows.append(r); continue
             bk, cap = x.get('booked'), x.get('capacity')
             if bk is None:

@@ -2,7 +2,11 @@ name: 예약 현황 갱신
 
 on:
   schedule:
-    - cron: '30 19 * * *'   # 매일 04:30 KST (GitHub 사정으로 10~30분 늦어질 수 있음)
+    # GitHub 예약 실행은 몇 시간씩 늦거나 빠질 때가 있어서 여러 번 걸어 둔다(무료).
+    - cron: '30 19 * * *'   # 04:30 KST
+    - cron: '30 20 * * *'   # 05:30 KST
+    - cron: '30 21 * * *'   # 06:30 KST (아침 기상 취소 반영)
+    - cron: '0 9 * * *'     # 18:00 KST (다음 날 기상 취소 공지 반영)
   workflow_dispatch: {}     # Actions 탭에서 "Run workflow"로 바로 실행
 
 permissions:

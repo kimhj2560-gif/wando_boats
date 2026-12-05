@@ -101,6 +101,16 @@ body { font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSy
   padding: 14px; border-radius: 14px; background: var(--t-gray-soft); color: var(--t-ink2); }
 .wd-more:hover { background: var(--t-line); }
 .wd-err { color: #F04452; }
+.wd-sea { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+.wd-sea .c { background: var(--t-gray-soft); border-radius: 14px; padding: 10px 12px; }
+.wd-sea .l { font-size: 12px; color: var(--t-ink3); }
+.wd-sea .v { font-size: 16px; font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wd-sea .v small { font-size: 12px; font-weight: 500; color: var(--t-ink3); margin-left: 2px; }
+.wd-sea .warn .v { color: var(--t-orange); }
+.wd-tide { margin: 10px 2px 0; font-size: 13px; color: var(--t-ink2); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.wd-tide b { color: var(--t-ink); font-weight: 700; }
+.wd-chip .w { display: block; font-size: 11px; color: var(--t-ink3); margin-top: 1px; }
+.wd-chip[aria-pressed="true"] .w { color: rgba(255,255,255,.8); }
 .wd-alert { background: var(--t-orange-soft); color: #B45309; border-radius: 16px; padding: 14px 16px; font-size: 14px; font-weight: 600; line-height: 1.5; }
 .wd-alert[hidden] { display: none; }
 
@@ -120,6 +130,7 @@ body { font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSy
   .wd-hero-big .u { font-size: 20px; }
   .wd-stat { padding: 12px 14px; }
   .wd-stat .n { font-size: 19px; }
+  .wd-sea { grid-template-columns: repeat(2, 1fr); }
   .wd-peak { font-size: 13px; row-gap: 2px; }
   .wd-chip { min-width: 68px; padding: 9px 10px; }
   .wd-chart text { font-size: 13px; }
@@ -168,6 +179,8 @@ body { font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSy
       <div class="wd-stat"><div class="l">예약 인원</div><div class="n"><span id="k-people">—</span><span class="u">명</span></div></div>
       <div class="wd-stat"><div class="l">가장 많이 가는 어종</div><div class="n"><span id="k-top">—</span></div></div>
     </div>
+    <div class="wd-sea" id="sea"></div>
+    <p class="wd-tide" id="tide"></p>
     <p class="wd-peak">이번 주 가장 붐비는 날은&nbsp;<b id="p-day">—</b>·&nbsp;<b><span id="p-sail">—</span>척</b>·&nbsp;<b><span id="p-people">—</span>명</b></p>
   </section>
 
@@ -196,6 +209,7 @@ body { font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSy
       <li>예약이 1명 이상이면 출항으로 봤어요. 날씨나 최소 인원 미달로 취소될 수 있어요.</li>
       <li>어종은 선사가 그날 일정에 올린 대상 어종이에요. 같은 배라도 날짜마다 다를 수 있어요.</li>
       <li>예약 사이트는 하루 1번, 매일 새벽 4시 30분 무렵 자동으로 다시 읽어요(더피싱 4척은 5시 17분). 깃허브 사정으로 늦어지면 6시 30분까지 다시 시도해요. 어떤 사이트를 그때 못 읽으면 직전 값을 그대로 두고 배 이름 아래에 표시해요. 이 화면은 열어 둔 동안 10분마다 새 데이터를 확인해요.</li>
+      <li>물때는 선상24 예약 달력에 적힌 값이에요. 날씨·바람·파고·만조·간조는 Open-Meteo 예보(완도 앞바다 격자)를 화면을 열 때마다 받아 와요. 예보 모델 값이라 기상청 특보나 국립해양조사원 조석표와 조금 다를 수 있어요. 바람 14 m/s, 파고 3 m 이상은 풍랑주의보 기준에 가까워 주황색으로 표시해요.</li>
       <li>선사가 기상악화·출항불가·점검·출항 취소로 바꿔 둔 날은 예약이 있어도 출항에서 빼고 "기상 취소" 같은 사유를 표시해요.</li>
       <li>전화·밴드로만 예약받는 배는 출항 여부와 인원을 알 수 없어 "확인 불가"로 두고 합계에서 뺐어요. 이 배들의 어종은 등록된 주력 어종이에요.</li>
     </ul>
@@ -205,7 +219,63 @@ body { font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSy
 <script>
 const num = (v) => (v === null || v === undefined || v === '' ? null : +v);
 const fmt = d3.format(',');
-const S = { week: [], daily: [], species: [], sel: null, showOff: true };
+const S = { week: [], daily: [], species: [], sel: null, showOff: true, status: {}, wx: {}, sea: {} };
+const LAT = 34.31, LON = 126.76;          // 완도항
+const SEA_LAT = 34.2, SEA_LON = 126.85;   // 완도 앞바다(파고·조위 격자)
+const WX_CODE = { 0: '맑음', 1: '대체로 맑음', 2: '구름 조금', 3: '흐림', 45: '안개', 48: '안개', 51: '약한 이슬비', 53: '이슬비', 55: '이슬비',
+  61: '약한 비', 63: '비', 65: '강한 비', 66: '어는 비', 67: '어는 비', 71: '약한 눈', 73: '눈', 75: '많은 눈', 77: '싸락눈',
+  80: '소나기', 81: '소나기', 82: '강한 소나기', 85: '눈 소나기', 86: '눈 소나기', 95: '뇌우', 96: '뇌우·우박', 99: '뇌우·우박' };
+
+async function loadWeather() {
+  try {
+    const q = 'daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max&wind_speed_unit=ms&timezone=Asia%2FSeoul&forecast_days=10';
+    const w = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&${q}`)).json();
+    const wx = {};
+    w.daily.time.forEach((d, i) => { wx[d] = { code: w.daily.weather_code[i], tmax: w.daily.temperature_2m_max[i], tmin: w.daily.temperature_2m_min[i],
+      pop: w.daily.precipitation_probability_max[i], wind: w.daily.wind_speed_10m_max[i], gust: w.daily.wind_gusts_10m_max[i] }; });
+    S.wx = wx;
+  } catch (e) { S.wx = {}; }
+  try {
+    const m = await (await fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${SEA_LAT}&longitude=${SEA_LON}&daily=wave_height_max&hourly=sea_level_height_msl&timezone=Asia%2FSeoul&forecast_days=10`)).json();
+    const sea = {};
+    m.daily.time.forEach((d, i) => { sea[d] = { wave: m.daily.wave_height_max[i], highs: [], lows: [] }; });
+    // 시간별 조위에서 만조·간조 찾기(포물선 보간으로 분 단위 추정)
+    const t = m.hourly.time, h = m.hourly.sea_level_height_msl;
+    for (let i = 1; i < h.length - 1; i++) {
+      if (h[i] == null || h[i - 1] == null || h[i + 1] == null) continue;
+      const isHigh = h[i] >= h[i - 1] && h[i] > h[i + 1], isLow = h[i] <= h[i - 1] && h[i] < h[i + 1];
+      if (!isHigh && !isLow) continue;
+      const den = h[i - 1] - 2 * h[i] + h[i + 1];
+      const off = den ? 0.5 * (h[i - 1] - h[i + 1]) / den : 0;
+      const base = new Date(t[i] + ':00Z'); base.setUTCMinutes(base.getUTCMinutes() + Math.round(off * 60));
+      const d = base.toISOString().slice(0, 10), hm = base.toISOString().slice(11, 16);
+      if (sea[d]) sea[d][isHigh ? 'highs' : 'lows'].push(hm);
+    }
+    S.sea = sea;
+  } catch (e) { S.sea = {}; }
+  renderTabs(); renderSea();
+}
+
+function renderSea() {
+  const box = $('sea'), tide = $('tide'); if (!box) return;
+  box.replaceChildren();
+  const w = S.wx[S.sel], m = S.sea[S.sel], mul = (S.status.tides || {})[S.sel];
+  const cell = (label, value, unit, warn) => {
+    const c = el('div', 'c' + (warn ? ' warn' : '')); const v = el('div', 'v', value);
+    if (unit) v.append(el('small', '', unit));
+    c.append(el('div', 'l', label), v); box.append(c);
+  };
+  cell('물때', mul || '—');
+  cell('날씨', w ? (WX_CODE[w.code] || '—') : '—', w ? ` ${Math.round(w.tmin)}~${Math.round(w.tmax)}°` : '');
+  cell('최대 바람', w ? w.wind.toFixed(1) : '—', w ? ` m/s${w.gust ? ' (순간 ' + Math.round(w.gust) + ')' : ''}` : '', w && w.wind >= 14);
+  cell('최대 파고', m && m.wave != null ? m.wave.toFixed(1) : '—', m && m.wave != null ? ' m' : '', m && m.wave >= 3);
+  const parts = [];
+  if (w && w.pop != null) parts.push(`강수확률 <b>${w.pop}%</b>`);
+  if (m && m.highs.length) parts.push(`만조 <b>${m.highs.join(' · ')}</b>`);
+  if (m && m.lows.length) parts.push(`간조 <b>${m.lows.join(' · ')}</b>`);
+  tide.innerHTML = parts.join('&nbsp;&nbsp;|&nbsp;&nbsp;');
+  tide.hidden = !parts.length;
+}
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 
@@ -237,7 +307,7 @@ async function load() {
 }
 
 function renderAll() { renderFresh(); renderPeak(); renderDay(); }
-function renderDay() { renderTabs(); renderKpi(); renderSpecies(); renderRows(); renderMore(); }
+function renderDay() { renderTabs(); renderKpi(); renderSea(); renderSpecies(); renderRows(); renderMore(); }
 
 function renderFresh() {
   const days = [...new Set(S.week.map((r) => r.day))];
@@ -250,6 +320,7 @@ async function checkStale() {
   const box = $('stale');
   try {
     const st = await (await fetch('status.json?t=' + Date.now())).json();
+    S.status = st; renderTabs(); renderSea();
     const kst = new Date(Date.now() + 9 * 3600 * 1000);
     const today = kst.toISOString().slice(0, 10);
     const last = (st.checked_at || '').slice(0, 10);
@@ -279,6 +350,9 @@ function renderTabs() {
   S.daily.forEach((r) => {
     const b = el('button', 'wd-chip'); b.type = 'button';
     b.append(el('span', 'd', r.day), el('span', 'p', `${r.sailing}척 · ${fmt(r.people)}명`));
+    const w = S.wx[r.date], mul = (S.status.tides || {})[r.date];
+    const sub = [mul, w ? (WX_CODE[w.code] || '') : ''].filter(Boolean).join(' · ');
+    if (sub) b.append(el('span', 'w', sub));
     b.setAttribute('aria-pressed', r.date === S.sel ? 'true' : 'false');
     b.addEventListener('click', () => { S.sel = r.date; renderDay(); });
     box.append(b);
@@ -366,6 +440,8 @@ let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTime
 setInterval(load, 10 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 load();
+loadWeather();
+setInterval(loadWeather, 60 * 60 * 1000);
 </script>
 </body>
 </html>

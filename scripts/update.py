@@ -111,11 +111,17 @@ def month_keys(dates):
 # ---------------------------------------------------------------- parsers
 # 각 파서는 {(배이름정규화, 'YYYY-MM-DD'): {booked, capacity, target, no_trip, note}} 를 돌려준다.
 
+TIDES = {}  # 날짜 → 물때 (선상24 달력에 날짜마다 적혀 있음)
+
+
 def parse_sunsang24(html):
     out = {}
     soup = BeautifulSoup(html, 'html.parser')
     for day in soup.select('table.shipsinfo_daywarp[id^=d]'):
         ds = day['id'][1:]
+        td = day.select_one('td.date_info2')
+        if td and td.get_text(strip=True):
+            TIDES.setdefault(ds, td.get_text(strip=True))
         for unit in day.select('table.ship_unit'):
             t = unit.select_one('td.ship_info .title')
             if not t:
@@ -477,6 +483,7 @@ def main():
     cols, rows, problems = build(master, results, dates, checked_at, prev)
 
     status = {'checked_at': now.isoformat(timespec='minutes'), 'start': start.isoformat(),
+              'tides': {d.isoformat(): TIDES[d.isoformat()] for d in dates if d.isoformat() in TIDES},
               'sites_total': len(online_urls), 'sites_failed': failed, 'problems': problems}
     # 안전장치: 절반 넘게 실패하면 data.csv 를 바꾸지 않는다.
     if len(failed) > len(online_urls) / 2:
@@ -488,6 +495,12 @@ def main():
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader(); w.writerows(rows)
     status['published'] = True
+    try:  # 더피싱(클로드) 갱신 기록은 유지
+        old = json.load(open(ROOT / 'status.json', encoding='utf-8'))
+        if 'external' in old:
+            status['external'] = old['external']
+    except Exception:
+        pass
     daily = defaultdict(lambda: [0, 0])
     for r in rows:
         if r['sailing'] == '예':

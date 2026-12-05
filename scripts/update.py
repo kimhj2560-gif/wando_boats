@@ -451,6 +451,36 @@ def build(master, results, dates, checked_at, prev):
     return cols, rows, problems
 
 
+def tide_times(dates):
+    """완도 앞바다 조위 예보(Open-Meteo, 시간별)에서 날짜별 만조·간조 시각을 구한다. 실패하면 {}."""
+    try:
+        import requests
+        r = requests.get('https://marine-api.open-meteo.com/v1/marine', timeout=30, params={
+            'latitude': 34.2, 'longitude': 126.85, 'hourly': 'sea_level_height_msl',
+            'timezone': 'Asia/Seoul', 'forecast_days': 10})
+        j = r.json()['hourly']
+    except Exception as e:  # noqa
+        print(f'  ! 조위 예보 실패: {e}', file=sys.stderr)
+        return {}
+    t, h = j['time'], j['sea_level_height_msl']
+    want = {d.isoformat() for d in dates}
+    out = {d: {'high': [], 'low': []} for d in sorted(want)}
+    for i in range(1, len(h) - 1):
+        a, b, c = h[i - 1], h[i], h[i + 1]
+        if None in (a, b, c):
+            continue
+        hi, lo = b >= a and b > c, b <= a and b < c
+        if not (hi or lo):
+            continue
+        den = a - 2 * b + c
+        off = 0.5 * (a - c) / den if den else 0
+        ts = dt.datetime.fromisoformat(t[i]) + dt.timedelta(minutes=round(off * 60))
+        d = ts.date().isoformat()
+        if d in out:
+            out[d]['high' if hi else 'low'].append(ts.strftime('%H:%M'))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--samples', help='오프라인 시험: url→파일 매핑 json')
@@ -495,6 +525,10 @@ def main():
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader(); w.writerows(rows)
     status['published'] = True
+    if not a.samples:
+        tt = tide_times(dates)
+        if tt:
+            status['tide_times'] = tt
     try:  # 더피싱(클로드) 갱신 기록은 유지
         old = json.load(open(ROOT / 'status.json', encoding='utf-8'))
         if 'external' in old:

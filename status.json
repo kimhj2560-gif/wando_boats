@@ -34,5 +34,10 @@
    "boats": 13,
    "people": 180
   }
+ },
+ "external": {
+  "checked_at": "2026-12-05T10:33+09:00",
+  "failed": [],
+  "problems": []
  }
 }

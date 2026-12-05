@@ -2,11 +2,11 @@ name: 예약 현황 갱신
 
 on:
   schedule:
-    # GitHub 예약 실행은 몇 시간씩 늦거나 빠질 때가 있어서 여러 번 걸어 둔다(무료).
+    # 하루 1번만 갱신한다. GitHub 예약 실행은 가끔 늦거나 빠지므로
+    # 4:30에 못 돌았을 때만 5:30, 6:30에 대신 돈다(이미 갱신됐으면 바로 끝남).
     - cron: '30 19 * * *'   # 04:30 KST
-    - cron: '30 20 * * *'   # 05:30 KST
-    - cron: '30 21 * * *'   # 06:30 KST (아침 기상 취소 반영)
-    - cron: '0 9 * * *'     # 18:00 KST (다음 날 기상 취소 공지 반영)
+    - cron: '30 20 * * *'   # 05:30 KST (예비)
+    - cron: '30 21 * * *'   # 06:30 KST (예비)
   workflow_dispatch: {}     # Actions 탭에서 "Run workflow"로 바로 실행
 
 permissions:
@@ -23,14 +23,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: 오늘 이미 갱신했는지 확인
+        id: skip
+        if: github.event_name == 'schedule'
+        run: |
+          today=$(TZ=Asia/Seoul date +%F)
+          last=$(python3 -c "import json;print(json.load(open('status.json')).get('checked_at','')[:10])" 2>/dev/null || true)
+          if [ "$last" = "$today" ]; then echo "done=1" >> "$GITHUB_OUTPUT"; echo "오늘($today) 이미 갱신됨 - 건너뜀"; fi
+
       - uses: actions/setup-python@v5
+        if: steps.skip.outputs.done != '1'
         with:
           python-version: '3.12'
 
       - name: 패키지 설치
+        if: steps.skip.outputs.done != '1'
         run: pip install requests beautifulsoup4
 
       - name: 예약 사이트 읽기
+        if: steps.skip.outputs.done != '1'
         id: run
         env:
           TZ: Asia/Seoul
@@ -40,6 +51,7 @@ jobs:
           echo "code=$?" >> "$GITHUB_OUTPUT"
 
       - name: 결과 저장
+        if: steps.skip.outputs.done != '1'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -52,7 +64,7 @@ jobs:
           fi
 
       - name: 실패 알림
-        if: steps.run.outputs.code != '0'
+        if: steps.skip.outputs.done != '1' && steps.run.outputs.code != '0'
         run: |
           echo "::error::예약 사이트를 절반 넘게 읽지 못해 data.csv를 바꾸지 않았습니다. status.json을 확인하세요."
           exit 1

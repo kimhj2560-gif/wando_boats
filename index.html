@@ -101,6 +101,8 @@ body { font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSy
   padding: 14px; border-radius: 14px; background: var(--t-gray-soft); color: var(--t-ink2); }
 .wd-more:hover { background: var(--t-line); }
 .wd-err { color: #F04452; }
+.wd-alert { background: var(--t-orange-soft); color: #B45309; border-radius: 16px; padding: 14px 16px; font-size: 14px; font-weight: 600; line-height: 1.5; }
+.wd-alert[hidden] { display: none; }
 
 .wd-notes { padding: 4px 8px; }
 .wd-notes summary { cursor: pointer; font-size: 14px; color: var(--t-ink3); font-weight: 500; }
@@ -154,6 +156,8 @@ body { font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSy
     <h1 class="wd-title">날짜를 고르면<br>그날 나가는 배를 보여드려요</h1>
     <p class="wd-sub"><span id="fresh">불러오는 중…</span><button class="wd-reload" id="reload" type="button">새로고침</button></p>
   </header>
+
+  <div class="wd-alert" id="stale" hidden></div>
 
   <section><div class="wd-chips" id="tabs" role="group" aria-label="날짜 선택"></div></section>
 
@@ -222,6 +226,7 @@ function compute(week) {
 async function load() {
   try {
     const week = await d3.csv('data.csv?t=' + Date.now());
+    checkStale();
     const { species, daily } = compute(week);
     Object.assign(S, { week, species, daily });
     if (!S.sel || !daily.some((d) => d.date === S.sel)) S.sel = daily.length ? daily[0].date : null;
@@ -239,6 +244,22 @@ function renderFresh() {
   const cnt = d3.rollup(S.week.filter((r) => r.checked_at), (v) => v.length, (r) => r.checked_at);
   const last = cnt.size ? d3.greatest([...cnt], (e) => e[1])[0] : '—';
   $('fresh').textContent = `${days[0]} ~ ${days[days.length - 1]} · 마지막 갱신 ${last} · 다음 갱신 ${nextUpdate()} · `;
+}
+// 오늘 아침 갱신이 안 됐으면(07시 이후에도 마지막 갱신이 오늘이 아니면) 눈에 띄게 알린다.
+async function checkStale() {
+  const box = $('stale');
+  try {
+    const st = await (await fetch('status.json?t=' + Date.now())).json();
+    const kst = new Date(Date.now() + 9 * 3600 * 1000);
+    const today = kst.toISOString().slice(0, 10);
+    const last = (st.checked_at || '').slice(0, 10);
+    const ext = ((st.external || {}).checked_at || '').slice(0, 10);
+    const msgs = [];
+    if (kst.getUTCHours() >= 7 && last !== today) msgs.push('오늘 아침 자동 갱신이 아직 안 됐어요. 숫자가 ' + (last ? last.slice(5).replace('-', '/') : '이전') + ' 기준이에요.');
+    else if (kst.getUTCHours() >= 7 && ext !== today) msgs.push('더피싱 4척(바이브1·2호, 오렌지호, 일신호)은 오늘 아직 갱신되지 않았어요.');
+    box.textContent = msgs.join(' ');
+    box.hidden = !msgs.length;
+  } catch (e) { box.hidden = true; }
 }
 // 매일 새벽 4:30(KST)에 갱신. 늦어지면 5:30·6:30에 대신 돌기 때문에 '무렵'으로 표시한다.
 function nextUpdate() {

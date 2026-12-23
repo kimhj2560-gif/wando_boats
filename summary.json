@@ -79,7 +79,7 @@
    "tide": "8물",
    "booked": {
     "참돔": 47,
-    "방어": 197,
+    "방어": 204,
     "기타": 16
    },
    "boats": {
@@ -90,18 +90,18 @@
    "weather_cancel_boats": 0,
    "kg": {
     "참돔": 44.4,
-    "방어": 111.4,
+    "방어": 115.3,
     "기타": 0.0
    },
-   "total_kg": 155.8,
+   "total_kg": 159.7,
    "range_kg": [
     0.0,
-    457.8
+    470.0
    ],
    "staff": 4,
    "staff_over_max": false,
-   "amount": 667400,
-   "net_per_person": 133500
+   "amount": 683300,
+   "net_per_person": 136700
   },
   {
    "date": "2026-12-25",
@@ -109,29 +109,29 @@
    "tide": "9물",
    "booked": {
     "참돔": 47,
-    "방어": 83,
+    "방어": 65,
     "기타": 7
    },
    "boats": {
     "참돔": 3,
-    "방어": 5,
+    "방어": 4,
     "기타": 2
    },
-   "weather_cancel_boats": 7,
+   "weather_cancel_boats": 8,
    "kg": {
     "참돔": 44.4,
-    "방어": 46.9,
+    "방어": 36.7,
     "기타": 0.0
    },
-   "total_kg": 91.3,
+   "total_kg": 81.1,
    "range_kg": [
     0.0,
-    260.3
+    229.1
    ],
    "staff": 3,
    "staff_over_max": false,
-   "amount": 409700,
-   "net_per_person": 102400
+   "amount": 369000,
+   "net_per_person": 92200
   },
   {
    "date": "2026-12-26",
@@ -139,7 +139,7 @@
    "tide": "10물",
    "booked": {
     "참돔": 47,
-    "방어": 100,
+    "방어": 95,
     "기타": 2
    },
    "boats": {
@@ -150,18 +150,18 @@
    "weather_cancel_boats": 10,
    "kg": {
     "참돔": 44.4,
-    "방어": 56.5,
+    "방어": 53.7,
     "기타": 0.0
    },
-   "total_kg": 100.9,
+   "total_kg": 98.1,
    "range_kg": [
     0.0,
-    289.8
+    281.1
    ],
    "staff": 3,
    "staff_over_max": false,
-   "amount": 448100,
-   "net_per_person": 112000
+   "amount": 436800,
+   "net_per_person": 109200
   },
   {
    "date": "2026-12-27",
@@ -229,29 +229,29 @@
    "tide": "13물",
    "booked": {
     "참돔": 47,
-    "방어": 125,
+    "방어": 130,
     "기타": 4
    },
    "boats": {
     "참돔": 3,
-    "방어": 10,
+    "방어": 11,
     "기타": 1
    },
    "weather_cancel_boats": 0,
    "kg": {
     "참돔": 44.4,
-    "방어": 70.7,
+    "방어": 73.5,
     "기타": 0.0
    },
-   "total_kg": 115.1,
+   "total_kg": 117.9,
    "range_kg": [
     0.0,
-    333.1
+    341.7
    ],
    "staff": 3,
    "staff_over_max": false,
-   "amount": 504600,
-   "net_per_person": 126200
+   "amount": 516000,
+   "net_per_person": 129000
   }
  ],
  "daily": [

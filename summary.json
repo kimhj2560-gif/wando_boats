@@ -78,90 +78,90 @@
    "wd": "목",
    "tide": "조금",
    "booked": {
-    "참돔": 48,
+    "참돔": 37,
     "방어": 29,
     "기타": 20
    },
    "boats": {
-    "참돔": 4,
+    "참돔": 3,
     "방어": 2,
     "기타": 1
    },
    "weather_cancel_boats": 2,
    "kg": {
-    "참돔": 46.0,
+    "참돔": 35.5,
     "방어": 17.4,
     "기타": 0.0
    },
-   "total_kg": 63.4,
+   "total_kg": 52.8,
    "range_kg": [
     0.0,
-    169.2
+    142.0
    ],
    "staff": 2,
    "staff_over_max": false,
-   "amount": 299600,
-   "net_per_person": 99900
+   "amount": 246800,
+   "net_per_person": 82300
   },
   {
    "date": "2027-01-01",
    "wd": "금",
    "tide": "1물",
    "booked": {
-    "참돔": 60,
-    "방어": 56,
+    "참돔": 36,
+    "방어": 42,
     "기타": 20
    },
    "boats": {
-    "참돔": 4,
-    "방어": 4,
+    "참돔": 2,
+    "방어": 3,
     "기타": 1
    },
-   "weather_cancel_boats": 5,
+   "weather_cancel_boats": 8,
    "kg": {
-    "참돔": 57.5,
-    "방어": 33.5,
+    "참돔": 34.5,
+    "방어": 25.1,
     "기타": 0.0
    },
-   "total_kg": 91.1,
+   "total_kg": 59.7,
    "range_kg": [
     0.0,
-    245.7
+    162.0
    ],
-   "staff": 3,
+   "staff": 2,
    "staff_over_max": false,
-   "amount": 421700,
-   "net_per_person": 105400
+   "amount": 273200,
+   "net_per_person": 91100
   },
   {
    "date": "2027-01-02",
    "wd": "토",
    "tide": "2물",
    "booked": {
-    "참돔": 65,
-    "방어": 116,
+    "참돔": 54,
+    "방어": 102,
     "기타": 39
    },
    "boats": {
-    "참돔": 4,
-    "방어": 7,
+    "참돔": 3,
+    "방어": 6,
     "기타": 3
    },
-   "weather_cancel_boats": 3,
+   "weather_cancel_boats": 5,
    "kg": {
-    "참돔": 62.3,
-    "방어": 69.4,
+    "참돔": 51.8,
+    "방어": 61.0,
     "기타": 0.0
    },
-   "total_kg": 131.8,
+   "total_kg": 112.8,
    "range_kg": [
     0.0,
-    362.1
+    310.6
    ],
-   "staff": 4,
+   "staff": 3,
    "staff_over_max": false,
-   "amount": 589300,
-   "net_per_person": 117900
+   "amount": 503100,
+   "net_per_person": 125800
   },
   {
    "date": "2027-01-03",
@@ -198,30 +198,30 @@
    "wd": "월",
    "tide": "4물",
    "booked": {
-    "참돔": 43,
-    "방어": 50,
+    "참돔": 49,
+    "방어": 51,
     "기타": 4
    },
    "boats": {
-    "참돔": 3,
+    "참돔": 4,
     "방어": 5,
     "기타": 2
    },
    "weather_cancel_boats": 0,
    "kg": {
-    "참돔": 41.2,
-    "방어": 29.9,
+    "참돔": 47.0,
+    "방어": 30.5,
     "기타": 0.0
    },
-   "total_kg": 71.2,
+   "total_kg": 77.5,
    "range_kg": [
     0.0,
-    193.2
+    209.8
    ],
    "staff": 2,
    "staff_over_max": false,
-   "amount": 325900,
-   "net_per_person": 108600
+   "amount": 357000,
+   "net_per_person": 119000
   },
   {
    "date": "2027-01-05",
